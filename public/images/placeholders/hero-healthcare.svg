@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="Pharmaceutical distribution illustration placeholder">
+  <rect width="560" height="420" rx="28" fill="#f7f8f8"/>
+  <rect x="58" y="60" width="444" height="300" rx="24" fill="#ffffff" stroke="#eadfc8" stroke-width="4"/>
+  <rect x="92" y="94" width="188" height="96" rx="18" fill="#fbf7ef" stroke="#eadfc8" stroke-width="3"/>
+  <rect x="116" y="122" width="88" height="16" rx="8" fill="#A97729"/>
+  <rect x="116" y="154" width="126" height="12" rx="6" fill="#cbd5d1"/>
+  <rect x="314" y="94" width="112" height="96" rx="18" fill="#eef7fb" stroke="#eadfc8" stroke-width="3"/>
+  <rect x="356" y="118" width="28" height="52" rx="8" fill="#A97729"/>
+  <rect x="344" y="130" width="52" height="28" rx="8" fill="#A97729"/>
+  <rect x="92" y="224" width="118" height="84" rx="16" fill="#ffffff" stroke="#eadfc8" stroke-width="3"/>
+  <rect x="230" y="224" width="118" height="84" rx="16" fill="#ffffff" stroke="#eadfc8" stroke-width="3"/>
+  <rect x="368" y="224" width="58" height="84" rx="16" fill="#ffffff" stroke="#eadfc8" stroke-width="3"/>
+  <rect x="114" y="250" width="74" height="12" rx="6" fill="#BD8740"/>
+  <rect x="114" y="276" width="52" height="10" rx="5" fill="#cbd5d1"/>
+  <rect x="252" y="250" width="74" height="12" rx="6" fill="#BD8740"/>
+  <rect x="252" y="276" width="52" height="10" rx="5" fill="#cbd5d1"/>
+  <circle cx="397" cy="251" r="13" fill="#BD8740"/>
+  <rect x="387" y="274" width="20" height="12" rx="6" fill="#cbd5d1"/>
+  <path d="M210 148h56c26 0 46 20 46 46v30" fill="none" stroke="#eadfc8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M348 266h20" fill="none" stroke="#eadfc8" stroke-width="5" stroke-linecap="round"/>
+</svg>

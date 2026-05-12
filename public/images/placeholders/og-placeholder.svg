@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="AJ Trade Link Open Graph placeholder">
+  <rect width="1200" height="630" fill="#fbf7ef"/>
+  <rect x="80" y="80" width="1040" height="470" rx="40" fill="#ffffff" stroke="#eadfc8" stroke-width="8"/>
+  <text x="120" y="245" fill="#252517" font-family="Arial, sans-serif" font-size="72" font-weight="700">AJ Trade Link</text>
+  <text x="120" y="335" fill="#5e6c67" font-family="Arial, sans-serif" font-size="34">Pharmaceutical Import and Distribution</text>
+  <rect x="120" y="404" width="220" height="68" rx="34" fill="#A97729"/>
+  <text x="166" y="449" fill="#ffffff" font-family="Arial, sans-serif" font-size="26" font-weight="700">Healthcare</text>
+  <circle cx="930" cy="315" r="96" fill="#eef7fb" stroke="#eadfc8" stroke-width="8"/>
+  <rect x="905" y="250" width="50" height="130" rx="10" fill="#A97729"/>
+  <rect x="865" y="290" width="130" height="50" rx="10" fill="#A97729"/>
+</svg>

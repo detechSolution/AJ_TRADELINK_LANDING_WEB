@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="Personal healthcare products category placeholder">
+  <rect width="420" height="260" rx="18" fill="#fbf7ef"/>
+  <rect x="114" y="56" width="192" height="154" rx="20" fill="#ffffff" stroke="#eadfc8" stroke-width="4"/>
+  <circle cx="210" cy="108" r="34" fill="#eef7fb" stroke="#eadfc8" stroke-width="4"/>
+  <path d="M154 194c8-36 34-54 56-54s48 18 56 54" fill="none" stroke="#A97729" stroke-width="12" stroke-linecap="round"/>
+  <rect x="194" y="86" width="32" height="44" rx="10" fill="#BD8740"/>
+  <rect x="188" y="92" width="44" height="32" rx="10" fill="#BD8740"/>
+</svg>
