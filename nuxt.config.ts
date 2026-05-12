@@ -1,8 +1,29 @@
+const securityHeaders = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy': [
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'self'",
+    "require-trusted-types-for 'script'",
+    'trusted-types vue'
+  ].join('; ')
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-05-08',
   devtools: { enabled: false },
   modules: ['@nuxt/image'],
   css: ['~/assets/css/main.css'],
+  routeRules: {
+    '/**': {
+      headers: securityHeaders
+    }
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },

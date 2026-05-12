@@ -27,11 +27,11 @@ export const useAjSeo = ({ title, description, path = '/', image = '/images/plac
       { name: 'twitter:image', content: imageUrl }
     ],
     link: [{ rel: 'canonical', href: url }],
-    script: schema
+    script: import.meta.server && schema
       ? [
           {
             type: 'application/ld+json',
-            innerHTML: JSON.stringify(schema)
+            textContent: JSON.stringify(schema)
           }
         ]
       : []
