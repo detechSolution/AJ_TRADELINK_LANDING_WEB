@@ -13,10 +13,10 @@ export const categories: Category[] = [
     id: 'general-range',
     name: 'General Range',
     slug: 'general-range',
-    description: 'Healthcare and supplement products presented for professional and business enquiries.',
+    description: 'Nutraceutical, Cosmeceutical, and Wellness products presented for professional and business enquiries.',
     image: '/images/placeholders/category-prescription.svg',
     seoTitle: 'General Range Products | AJ Trade Link',
-    seoDescription: 'Explore AJ Trade Link general range products for professional pharmaceutical enquiries in Nepal.'
+    seoDescription: 'Explore AJ Trade Link general range healthcare and wellness products for professional enquiries in Nepal.'
   },
   {
     id: 'gynae-range',

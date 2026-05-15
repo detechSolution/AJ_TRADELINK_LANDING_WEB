@@ -1,7 +1,7 @@
 <template>
   <SEOHead
     title="Product Disclaimer | AJ Trade Link"
-    description="Product information disclaimer for AJ Trade Link pharmaceutical and healthcare portfolio pages."
+    description="Product information disclaimer for AJ Trade Link healthcare and wellness portfolio pages."
     path="/disclaimer"
   />
 

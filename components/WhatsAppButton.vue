@@ -1,19 +1,115 @@
 <script setup lang="ts">
 const config = useRuntimeConfig()
+const isOpen = ref(false)
+const isTyping = ref(true)
+const message = ref('')
+let typingTimer: ReturnType<typeof setTimeout> | undefined
+
+const defaultMessage = 'Hello AJ Trade Link, I would like to enquire about your products.'
 
 const whatsappHref = computed(() => {
-  const text = encodeURIComponent('Hello AJ Trade Link, I would like to enquire about your products.')
+  const text = encodeURIComponent(message.value.trim() || defaultMessage)
   return `https://wa.me/${config.public.whatsappNumber}?text=${text}`
+})
+
+const openWhatsApp = () => {
+  if (!import.meta.client) {
+    return
+  }
+
+  window.open(whatsappHref.value, '_blank', 'noopener')
+}
+
+const showWidget = () => {
+  isOpen.value = true
+  isTyping.value = true
+
+  if (typingTimer) {
+    clearTimeout(typingTimer)
+  }
+
+  typingTimer = setTimeout(() => {
+    isTyping.value = false
+  }, 1400)
+}
+
+const toggleWidget = () => {
+  if (isOpen.value) {
+    isOpen.value = false
+    return
+  }
+
+  showWidget()
+}
+
+onBeforeUnmount(() => {
+  if (typingTimer) {
+    clearTimeout(typingTimer)
+  }
 })
 </script>
 
 <template>
-  <a class="whatsapp-button" :href="whatsappHref" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path
-        d="M16.04 4.5c-6.17 0-11.18 4.94-11.18 11.03 0 2.08.6 4.03 1.63 5.68L5.4 27.5l6.47-1.65a11.34 11.34 0 0 0 4.17.79c6.17 0 11.18-4.94 11.18-11.03S22.21 4.5 16.04 4.5Zm0 20.25c-1.35 0-2.64-.28-3.82-.84l-.27-.13-3.83.98.65-3.78-.18-.29a9.07 9.07 0 0 1-1.83-5.16c0-5.04 4.16-9.14 9.28-9.14s9.28 4.1 9.28 9.14-4.16 9.22-9.28 9.22Zm5.1-6.85c-.28-.14-1.65-.8-1.9-.89-.26-.1-.45-.14-.64.14-.19.27-.73.88-.9 1.06-.17.19-.33.21-.61.07-.28-.14-1.18-.43-2.25-1.37-.83-.73-1.39-1.63-1.56-1.9-.16-.28-.02-.43.13-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.46.1-.19.05-.35-.02-.49-.07-.14-.64-1.52-.88-2.08-.23-.55-.47-.47-.64-.48h-.55c-.19 0-.49.07-.75.35-.26.27-.98.94-.98 2.3 0 1.35 1 2.66 1.14 2.84.14.19 1.97 2.96 4.77 4.15.67.28 1.19.45 1.59.58.67.21 1.28.18 1.76.11.54-.08 1.65-.66 1.88-1.3.23-.64.23-1.19.16-1.3-.07-.12-.25-.19-.53-.33Z"
-        fill="currentColor"
-      />
-    </svg>
-  </a>
+  <div class="whatsapp-widget" :class="{ 'is-open': isOpen }">
+    <div v-if="isOpen" class="whatsapp-chat-card" role="dialog" aria-label="WhatsApp chat">
+      <div class="whatsapp-chat-head">
+        <div class="whatsapp-chat-logo" aria-hidden="true">
+          <img src="/images/brand/aj-trade-link-logo.svg" alt="">
+        </div>
+        <div>
+          <strong>AJ Trade Link</strong>
+          <span>Typically replies within 1 hour</span>
+        </div>
+        <button type="button" class="whatsapp-close" aria-label="Close WhatsApp chat" @click="isOpen = false">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <div class="whatsapp-chat-body">
+        <div v-if="isTyping" class="whatsapp-typing" aria-label="Incoming message">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div v-else class="whatsapp-message">
+          <strong>AJ Trade Link</strong>
+          <p>Welcome to AJ Trade Link. How can we help you?</p>
+          <time>12:01 PM</time>
+        </div>
+      </div>
+
+      <form class="whatsapp-chat-form" @submit.prevent="openWhatsApp">
+        <input v-model="message" type="text" aria-label="WhatsApp message" placeholder="Type a message...">
+        <button type="submit" aria-label="Send message on WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 20.5 22 12 3 3.5v6.6L14.4 12 3 13.9v6.6Z" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button
+      type="button"
+      class="whatsapp-button"
+      :aria-expanded="isOpen"
+      aria-label="Open WhatsApp chat"
+      @click="toggleWidget"
+    >
+      <span class="whatsapp-pulse" aria-hidden="true" />
+      <span class="whatsapp-pulse" aria-hidden="true" />
+      <span class="whatsapp-pulse" aria-hidden="true" />
+      <svg class="whatsapp-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
+        <path
+          d="M23.8759 4.06939C21.4959 1.68839 18.3316 0.253548 14.9723 0.0320463C11.613 -0.189455 8.28774 0.817483 5.61565 2.86535C2.94357 4.91323 1.10682 7.86244 0.447451 11.1638C-0.21192 14.4652 0.351026 17.8937 2.03146 20.8109L0.0625 28.0004L7.42006 26.0712C9.45505 27.1794 11.7353 27.7601 14.0524 27.7602H14.0583C16.8029 27.7599 19.4859 26.946 21.768 25.4212C24.0502 23.8965 25.829 21.7294 26.8798 19.1939C27.9305 16.6583 28.206 13.8682 27.6713 11.1761C27.1367 8.48406 25.8159 6.01095 23.8759 4.06939ZM14.0583 25.4169H14.0538C11.988 25.417 9.96008 24.8617 8.1825 23.8091L7.7611 23.5593L3.3945 24.704L4.56014 20.448L4.28546 20.0117C2.92594 17.8454 2.32491 15.2886 2.57684 12.7434C2.82877 10.1982 3.91938 7.80894 5.67722 5.95113C7.43506 4.09332 9.76045 2.87235 12.2878 2.48017C14.8152 2.08799 17.4013 2.54684 19.6395 3.78457C21.8776 5.02231 23.641 6.96875 24.6524 9.3179C25.6638 11.6671 25.8659 14.2857 25.2268 16.7622C24.5877 19.2387 23.1438 21.4326 21.122 22.999C19.1001 24.5655 16.6151 25.4156 14.0575 25.4157L14.0583 25.4169Z"
+          fill="#E0E0E0"
+        />
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M10.6291 7.98363C10.3723 7.41271 10.1019 7.40123 9.85771 7.39143C9.65779 7.38275 9.42903 7.38331 9.20083 7.38331C9.0271 7.3879 8.8562 7.42837 8.69887 7.5022C8.54154 7.57602 8.40119 7.68159 8.28663 7.81227C7.899 8.17929 7.59209 8.62305 7.38547 9.11526C7.17884 9.60747 7.07704 10.1373 7.08655 10.6711C7.08655 12.3578 8.31519 13.9877 8.48655 14.2164C8.65791 14.4452 10.8581 18.0169 14.3425 19.3908C17.2382 20.5327 17.8276 20.3056 18.4562 20.2485C19.0848 20.1913 20.4843 19.4194 20.7701 18.6189C21.056 17.8183 21.0557 17.1323 20.9701 16.989C20.8844 16.8456 20.6559 16.7605 20.3129 16.5889C19.9699 16.4172 18.2849 15.5879 17.9704 15.4736C17.656 15.3594 17.4275 15.3023 17.199 15.6455C16.9705 15.9888 16.3139 16.7602 16.1137 16.9895C15.9135 17.2189 15.7136 17.2471 15.3709 17.0758C14.3603 16.6729 13.4275 16.0972 12.6143 15.3745C11.8648 14.6818 11.2221 13.8819 10.7072 13.0007C10.5073 12.6579 10.6857 12.472 10.8579 12.3007C11.0119 12.1472 11.2006 11.9005 11.3722 11.7003C11.5129 11.5271 11.6282 11.3346 11.7147 11.1289C11.7603 11.0343 11.7817 10.9299 11.7768 10.825C11.7719 10.7201 11.7409 10.6182 11.6867 10.5283C11.6001 10.3566 10.9337 8.66151 10.6291 7.98363Z"
+          fill="white"
+        />
+      </svg>
+    </button>
+  </div>
 </template>

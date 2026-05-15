@@ -17,7 +17,7 @@ const contactCards = [
 <template>
   <SEOHead
     title="Contact AJ Trade Link | Product and Partnership Enquiries"
-    description="Contact AJ Trade Link for pharmaceutical product enquiries, partnership opportunities, and business communication."
+    description="Contact AJ Trade Link for healthcare and wellness product enquiries, partnership opportunities, and business communication."
     path="/contact"
   />
 

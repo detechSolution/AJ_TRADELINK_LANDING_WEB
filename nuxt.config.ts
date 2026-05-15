@@ -8,9 +8,7 @@ const securityHeaders = {
   'Content-Security-Policy': [
     "base-uri 'self'",
     "object-src 'none'",
-    "frame-ancestors 'self'",
-    "require-trusted-types-for 'script'",
-    'trusted-types vue'
+    "frame-ancestors 'self'"
   ].join('; ')
 }
 
@@ -52,7 +50,7 @@ export default defineNuxtConfig({
   },
   vite: {
     server: {
-      allowedHosts: ['c102-2404-7c00-41-29c7-85d2-b4f4-a20c-396a.ngrok-free.app']
+      allowedHosts: ['95c6-2404-7c00-41-74a3-343e-beb9-11ec-bc3b.ngrok-free.app']
     }
   },
   nitro: {

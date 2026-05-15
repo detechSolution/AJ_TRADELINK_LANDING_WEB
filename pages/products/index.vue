@@ -8,7 +8,7 @@ const categoryName = (slug: string) => categories.find((category) => category.sl
 <template>
   <SEOHead
     title="Our Products | AJ Trade Link"
-    description="Browse AJ Trade Link product portfolio for professional pharmaceutical and healthcare product enquiries."
+    description="Browse AJ Trade Link product portfolio for professional healthcare and wellness product enquiries."
     path="/products"
   />
 

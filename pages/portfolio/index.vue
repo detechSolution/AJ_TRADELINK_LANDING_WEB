@@ -6,13 +6,13 @@ import { getProductsByCategory } from '~/data/products'
 <template>
   <SEOHead
     title="Product Portfolio | AJ Trade Link"
-    description="Browse AJ Trade Link product categories and explore detailed product information for professional enquiries."
+    description="Browse AJ Trade Link Nutraceutical, Cosmeceutical, and Wellness product categories for professional enquiries."
     path="/portfolio"
   />
 
   <HeroSection
     title="Product Portfolio"
-    subtitle="Browse AJ Trade Link product categories and explore detailed product information."
+    subtitle="Browse AJ Trade Link product categories across Nutraceutical, Cosmeceutical, and Wellness solutions."
     centered
   />
 
@@ -20,7 +20,7 @@ import { getProductsByCategory } from '~/data/products'
     <div class="container">
       <SectionTitle
         title="Product Categories"
-        description="Explore our growing portfolio of pharmaceutical, nutraceutical, personal healthcare, and wellness products."
+        description="Explore our growing portfolio of quality healthcare and wellness products."
         align="center"
       />
       <div class="card-grid category-feature-grid">
