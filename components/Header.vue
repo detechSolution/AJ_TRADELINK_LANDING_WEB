@@ -1,17 +1,10 @@
 <script setup lang="ts">
-import { categories } from '~/data/categories'
 import { products } from '~/data/products'
 
 const isOpen = ref(false)
 const isProductMenuOpen = ref(false)
 const route = useRoute()
 let productMenuCloseTimer: ReturnType<typeof setTimeout> | undefined
-
-const productGroups = computed(() =>
-  categories.map((category) => ({
-    ...category
-  }))
-)
 
 const closeMenu = () => {
   isOpen.value = false
@@ -187,15 +180,6 @@ watch(
               </div>
 
               <div class="container mega-menu-inner">
-                <section class="mega-column mega-segments-column">
-                  <h2 class="mega-column-title">Portfolio Segments</h2>
-                  <ul class="mega-simple-list mega-list-links">
-                    <li v-for="group in productGroups" :key="group.id">
-                      <NuxtLink :to="`/portfolio/${group.slug}`" @click="closeMenu">{{ group.name }}</NuxtLink>
-                    </li>
-                  </ul>
-                </section>
-
                 <section class="mega-column">
                   <h2 class="mega-column-title">Products</h2>
                   <ul class="mega-simple-list mega-list-links mega-product-list">
