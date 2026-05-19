@@ -9,8 +9,7 @@ let productMenuCloseTimer: ReturnType<typeof setTimeout> | undefined
 
 const productGroups = computed(() =>
   categories.map((category) => ({
-    ...category,
-    products: products.filter((product) => product.categorySlug === category.slug)
+    ...category
   }))
 )
 
@@ -141,18 +140,8 @@ watch(
           </div>
 
           <div class="mobile-menu-section">
-            <h2>Product Ranges</h2>
-            <div class="mobile-range-list">
-              <button
-                v-for="group in productGroups"
-                :key="`range-${group.id}`"
-                type="button"
-                @click="isProductMenuOpen = true"
-              >
-                <span class="mobile-range-thumb">{{ group.name.slice(0, 2).toUpperCase() }}</span>
-                <span>{{ group.name }}</span>
-              </button>
-            </div>
+            <h2>Products</h2>
+            <button type="button" class="mobile-products-open" @click="isProductMenuOpen = true">View all products</button>
           </div>
         </div>
 
@@ -198,29 +187,35 @@ watch(
               </div>
 
               <div class="container mega-menu-inner">
-                <section v-for="group in productGroups" :key="group.id" class="mega-column">
-                  <div class="mega-heading-row">
-                    <span class="mega-icon">{{ group.name.slice(0, 2).toUpperCase() }}</span>
-                    <div class="pt-2">
-                      <h2>{{ group.name }}</h2>
-                    </div>
-                  </div>
-                  <ul class="mega-link-list">
-                    <li v-for="product in group.products" :key="product.id">
+                <section class="mega-column mega-segments-column">
+                  <h2 class="mega-column-title">Portfolio Segments</h2>
+                  <ul class="mega-simple-list mega-list-links">
+                    <li v-for="group in productGroups" :key="group.id">
+                      <NuxtLink :to="`/portfolio/${group.slug}`" @click="closeMenu">{{ group.name }}</NuxtLink>
+                    </li>
+                  </ul>
+                </section>
+
+                <section class="mega-column">
+                  <h2 class="mega-column-title">Products</h2>
+                  <ul class="mega-simple-list mega-list-links mega-product-list">
+                    <li v-for="product in products" :key="product.id">
                       <NuxtLink :to="`/products/${product.slug}`" @click="closeMenu">
-                        <img class="mobile-product-image" :src="product.image" :alt="product.name">
+                        <NuxtImg
+                          class="mobile-product-image"
+                          :src="product.image"
+                          :alt="product.name"
+                          width="220"
+                          height="196"
+                          sizes="110px"
+                          format="webp"
+                          loading="lazy"
+                        />
                         <span>{{ product.name }}</span>
                         <small>{{ product.form }}</small>
                       </NuxtLink>
                     </li>
                   </ul>
-                </section>
-
-                <section class="mega-column mega-feature">
-                  <p class="eyebrow">Professional Enquiries</p>
-                  <h2>Need product details?</h2>
-                  <p>Send us your requirement and our team will help with availability, product information, and business communication.</p>
-                  <NuxtLink to="/contact" class="button button-small" @click="closeMenu">Enquire Now</NuxtLink>
                 </section>
               </div>
             </div>

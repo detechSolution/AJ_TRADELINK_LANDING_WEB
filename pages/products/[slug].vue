@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { getCategoryBySlug } from '~/data/categories'
 import { getProductBySlug, getProductsByCategory } from '~/data/products'
+import { Navigation, Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
 
 const route = useRoute()
 const config = useRuntimeConfig()
@@ -18,6 +23,48 @@ if (!category) {
 }
 
 const relatedProducts = getProductsByCategory(category.slug).filter((item) => item.id !== product.id).slice(0, 3)
+const productSwiperModules = [Navigation, Pagination]
+const isZooming = ref(false)
+const zoomPosition = reactive({ x: 50, y: 50 })
+const placeholderPatterns = [
+  'subject to confirmation',
+  'to be updated',
+  'to be confirmed',
+  'will be updated',
+  'approved content from the client'
+]
+
+const hasUsableValue = (value: string) => {
+  const normalizedValue = value.trim().toLowerCase()
+  return Boolean(normalizedValue) && !placeholderPatterns.some((pattern) => normalizedValue.includes(pattern))
+}
+
+const cleanDisplayValue = (value: string) =>
+  value
+    .split(/(?<=\.)\s+/)
+    .filter((sentence) => hasUsableValue(sentence))
+    .join(' ')
+    .trim()
+
+const hasAvailability = computed(() => hasUsableValue(product.availability))
+const compositionText = computed(() => cleanDisplayValue(product.composition))
+const hasComposition = computed(() => hasUsableValue(compositionText.value))
+
+const zoomStyle = computed(() => ({
+  '--zoom-x': `${zoomPosition.x}%`,
+  '--zoom-y': `${zoomPosition.y}%`
+}))
+
+const updateZoomPosition = (event: MouseEvent) => {
+  const bounds = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  zoomPosition.x = ((event.clientX - bounds.left) / bounds.width) * 100
+  zoomPosition.y = ((event.clientY - bounds.top) / bounds.height) * 100
+  isZooming.value = true
+}
+
+const stopZooming = () => {
+  isZooming.value = false
+}
 
 const whatsappHref = computed(() => {
   const text = encodeURIComponent(`Hello AJ Trade Link, I would like to enquire about ${product.name}.`)
@@ -37,7 +84,7 @@ const productSchema = {
   name: product.name,
   description: product.shortDescription,
   category: category.name,
-  image: `${String(config.public.siteUrl).replace(/\/$/, '')}${product.image}`,
+  image: product.images.map((imageItem) => `${String(config.public.siteUrl).replace(/\/$/, '')}${imageItem}`),
   brand: {
     '@type': 'Brand',
     name: product.manufacturer.startsWith('To be') ? 'AJ Trade Link Portfolio' : product.manufacturer
@@ -51,6 +98,7 @@ const productSchema = {
     :description="product.seoDescription"
     :path="`/products/${product.slug}`"
     :image="product.image"
+    type="product"
     :schema="productSchema"
   />
 
@@ -58,53 +106,92 @@ const productSchema = {
     <div class="container">
       <Breadcrumb :items="breadcrumbItems" />
       <div class="product-detail-grid">
-        <div class="product-detail-image">
-          <NuxtImg
-            :src="product.image"
-            :alt="`${product.name} approved image placeholder`"
-            loading="lazy"
-            width="680"
-            height="520"
-          />
+        <div class="product-detail-gallery">
+          <Swiper
+            v-if="product.images.length > 1"
+            class="product-detail-swiper"
+            :modules="productSwiperModules"
+            :slides-per-view="1"
+            :loop="product.images.length > 1"
+            :navigation="true"
+            :pagination="{ clickable: true }"
+          >
+            <SwiperSlide v-for="(imageItem, index) in product.images" :key="imageItem" class="product-detail-slide">
+              <div
+                class="product-zoom-frame"
+                :class="{ 'is-zooming': isZooming }"
+                :style="zoomStyle"
+                @mousemove="updateZoomPosition"
+                @mouseleave="stopZooming"
+              >
+                <NuxtImg
+                  :src="imageItem"
+                  :alt="`${product.name} product image`"
+                  :loading="index === 0 ? 'eager' : 'lazy'"
+                  width="680"
+                  height="520"
+                  sizes="sm:100vw md:50vw lg:520px"
+                  format="webp"
+                  :preload="index === 0"
+                  :fetchpriority="index === 0 ? 'high' : 'auto'"
+                />
+              </div>
+            </SwiperSlide>
+          </Swiper>
+          <div
+            v-else
+            class="product-zoom-frame"
+            :class="{ 'is-zooming': isZooming }"
+            :style="zoomStyle"
+            @mousemove="updateZoomPosition"
+            @mouseleave="stopZooming"
+          >
+            <NuxtImg
+              :src="product.image"
+              :alt="`${product.name} product image`"
+              loading="eager"
+              width="680"
+              height="520"
+              sizes="sm:100vw md:50vw lg:520px"
+              format="webp"
+              preload
+              fetchpriority="high"
+            />
+          </div>
         </div>
         <div class="product-detail-copy">
-          <p class="eyebrow">{{ category.name }}</p>
           <h1>{{ product.name }}</h1>
-          <p>{{ product.shortDescription }}</p>
-          <div class="hero-actions">
+          <div v-if="hasAvailability" class="product-availability" aria-label="Product availability">
+            <span>Availability</span>
+            <strong>{{ product.availability }}</strong>
+          </div>
+
+          <div class="product-detail-sections">
+            <section class="product-detail-row">
+              <h2>Product Information</h2>
+              <ProductDetailInfo :product="product" :category-name="category.name" />
+            </section>
+
+            <section v-if="hasComposition" class="product-detail-row">
+              <h2>Composition</h2>
+              <p>{{ compositionText }}</p>
+            </section>
+
+            <section class="product-detail-row">
+              <h2>Disclaimer</h2>
+              <p>
+                Product information is provided for business and professional enquiry purposes only. Please refer to
+                approved product labels and professional guidance before use.
+              </p>
+            </section>
+          </div>
+
+          <div class="hero-actions product-detail-actions">
             <NuxtLink to="/contact" class="button">Send Enquiry</NuxtLink>
             <a :href="whatsappHref" target="_blank" rel="noopener" class="button button-secondary">Chat on WhatsApp</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section section-soft">
-    <div class="container product-info-layout">
-      <article class="content-card">
-        <h2>Overview</h2>
-        <p>{{ product.overview }}</p>
-      </article>
-      <article class="content-card">
-        <h2>Key Information</h2>
-        <ProductDetailInfo :product="product" :category-name="category.name" />
-      </article>
-      <article class="content-card">
-        <h2>Usage or Indication</h2>
-        <p>Information will be updated after receiving approved product details.</p>
-      </article>
-      <article class="content-card">
-        <h2>Storage Information</h2>
-        <p>Store as directed on the product label or according to manufacturer guidance.</p>
-      </article>
-      <article class="content-card">
-        <h2>Disclaimer</h2>
-        <p>
-          Product information is provided for business and professional enquiry purposes only. Please refer to approved
-          product documents, labels, and professional guidance before use.
-        </p>
-      </article>
     </div>
   </section>
 
@@ -122,11 +209,11 @@ const productSchema = {
     </div>
   </section>
 
-  <CTASection
+  <!-- <CTASection
     title="Interested in this product?"
     primary-label="Send Product Enquiry"
     primary-to="/contact"
     secondary-label="Chat on WhatsApp"
     :secondary-href="whatsappHref"
-  />
+  /> -->
 </template>

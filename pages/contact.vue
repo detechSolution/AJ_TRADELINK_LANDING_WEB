@@ -12,6 +12,20 @@ const contactCards = [
   { title: 'Call Us', text: config.public.contactPhone },
   { title: 'Opening Time', text: 'Sunday to Friday, business hours' }
 ]
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact AJ Trade Link',
+  url: `${String(config.public.siteUrl).replace(/\/$/, '')}/contact`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: config.public.companyName,
+    email: config.public.contactEmail,
+    telephone: config.public.contactPhone,
+    address: config.public.companyAddress
+  }
+}
 </script>
 
 <template>
@@ -19,6 +33,7 @@ const contactCards = [
     title="Contact AJ Trade Link | Product and Partnership Enquiries"
     description="Contact AJ Trade Link for healthcare and wellness product enquiries, partnership opportunities, and business communication."
     path="/contact"
+    :schema="contactSchema"
   />
 
   <HeroSection

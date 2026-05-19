@@ -32,7 +32,7 @@ const submitForm = () => {
       Send a product enquiry or business message. Our team will review it and respond through email.
     </p>
     <div v-if="submitted" class="form-success" role="status">
-      Thank you for contacting AJ Trade Link. Our team will get back to you soon.
+      Thank you for contacting <b>AJ Trade Link.</b> Our team will get back to you soon.
     </div>
     <div v-if="errorMessage" class="form-error" role="alert">{{ errorMessage }}</div>
 

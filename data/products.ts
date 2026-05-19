@@ -1,3 +1,5 @@
+import { getCategoryBySlug } from './categories'
+
 export interface Product {
   id: string
   name: string
@@ -6,6 +8,7 @@ export interface Product {
   shortDescription: string
   overview: string
   image: string
+  images: string[]
   form: string
   packSize: string
   composition: string
@@ -20,15 +23,30 @@ const approvedImagePlaceholder = '/images/placeholders/product-placeholder.svg'
 const approvedDetailsNote = 'Final product details and photography will be updated after receiving approved content from the client.'
 const manufacturerNote = 'To be confirmed from approved product documents'
 
+const medicineImages = {
+  'rejuliv-140': ['/medicine/rejuliv-140.jpg', '/medicine/rejuliv-140-2.jpg', '/medicine/rejuliv-140-3.jpg'],
+  'hisberry-d': ['/medicine/hisberry-d.jpg', '/medicine/hisberry-d-2.jpg', '/medicine/hisberry-d-3.jpg'],
+  veratrol: ['/medicine/veratrol.jpg', '/medicine/veratrol-2.jpg', '/medicine/veratrol-3.jpg'],
+  'super-mv': ['/medicine/super-mv.jpg', '/medicine/super-mv-2.jpg'],
+  'boostup-c': ['/medicine/boostup-c.jpg', '/medicine/boostup-c-2.jpg', '/medicine/boostup-c-3.jpg'],
+  'max-plate': ['/medicine/mixplate.jpg', '/medicine/mixplate-2.jpg'],
+  digiflora: ['/medicine/digiflora.jpg', '/medicine/digiflora-2.jpg'],
+  'rg-grow': ['/medicine/rg-glow.jpg', '/medicine/rg-glow-2.jpg'],
+  pregnafert: ['/medicine/pregnafert.jpg', '/medicine/pregnafert-2.jpg'],
+  spermogain: ['/medicine/spermogain.jpg', '/medicine/spermogain-2.jpg', '/medicine/spermogain-3.jpg'],
+  'emfoli-dha': [approvedImagePlaceholder]
+} as const
+
 export const products: Product[] = [
   {
     id: 'rejuliv-140',
     name: 'REJULIV-140',
     slug: 'rejuliv-140',
-    categorySlug: 'general-range',
-    shortDescription: 'Tablet product from AJ Trade Link general range. Full approved details will be updated after verification.',
+    categorySlug: 'medicine',
+    shortDescription: 'Tablet product from AJ Trade Link portfolio.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages['rejuliv-140'][0],
+    images: [...medicineImages['rejuliv-140']],
     form: 'Tablet',
     packSize: 'To be updated',
     composition: 'Silymarin 140 mg + L-Ornithine 250 mg. Additional composition details to be confirmed from approved artwork.',
@@ -42,10 +60,11 @@ export const products: Product[] = [
     id: 'hisberry-d',
     name: 'HISBERRY-D',
     slug: 'hisberry-d',
-    categorySlug: 'general-range',
+    categorySlug: 'gynaecology',
     shortDescription: 'Cranberry extract, D-Mannose, and Hibiscus tablet for professional product enquiries.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages['hisberry-d'][0],
+    images: [...medicineImages['hisberry-d']],
     form: 'Tablet',
     packSize: 'To be updated',
     composition: 'Cranberry extract 425 mg, D-Mannose 600 mg, and Hibiscus 100 mg.',
@@ -59,10 +78,11 @@ export const products: Product[] = [
     id: 'veratrol',
     name: 'VERATROL',
     slug: 'veratrol',
-    categorySlug: 'general-range',
-    shortDescription: 'Softgel capsule product from AJ Trade Link general range.',
+    categorySlug: 'cardiology',
+    shortDescription: 'Softgel capsule product from AJ Trade Link portfolio.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages.veratrol[0],
+    images: [...medicineImages.veratrol],
     form: 'Softgel Capsule',
     packSize: 'To be updated',
     composition:
@@ -77,10 +97,11 @@ export const products: Product[] = [
     id: 'super-mv',
     name: 'SUPER MV',
     slug: 'super-mv',
-    categorySlug: 'general-range',
-    shortDescription: 'Multivitamin and multimineral tablet product from AJ Trade Link general range.',
+    categorySlug: 'medicine',
+    shortDescription: 'Multivitamin and multimineral tablet product from AJ Trade Link portfolio.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages['super-mv'][0],
+    images: [...medicineImages['super-mv']],
     form: 'Tablet',
     packSize: 'To be updated',
     composition:
@@ -95,10 +116,11 @@ export const products: Product[] = [
     id: 'boostup-c',
     name: 'BOOSTUP-C',
     slug: 'boostup-c',
-    categorySlug: 'general-range',
+    categorySlug: 'medicine',
     shortDescription: 'Vitamin C, Vitamin D3, and Zinc tablet for professional product enquiries.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages['boostup-c'][0],
+    images: [...medicineImages['boostup-c']],
     form: 'Tablet',
     packSize: 'To be updated',
     composition: 'Vitamin C as Ascorbic Acid 500 mg, Vitamin D3 1000 I.U., and Zinc Sulphate 27.5 mg.',
@@ -112,10 +134,11 @@ export const products: Product[] = [
     id: 'max-plate',
     name: 'MAX PLATE',
     slug: 'max-plate',
-    categorySlug: 'general-range',
-    shortDescription: 'Carica Papaya Leaf Extract tablet from AJ Trade Link general range.',
+    categorySlug: 'oncology',
+    shortDescription: 'Carica Papaya Leaf Extract tablet from AJ Trade Link portfolio.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages['max-plate'][0],
+    images: [...medicineImages['max-plate']],
     form: 'Tablet',
     packSize: 'To be updated',
     composition: 'Carica Papaya Leaf Extract 1100 mg.',
@@ -129,10 +152,11 @@ export const products: Product[] = [
     id: 'digiflora',
     name: 'Digiflora',
     slug: 'digiflora',
-    categorySlug: 'gynae-range',
+    categorySlug: 'gynaecology',
     shortDescription: 'Pre and probiotic capsule product from AJ Trade Link portfolio.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages.digiflora[0],
+    images: [...medicineImages.digiflora],
     form: 'Pre and Probiotic Capsule',
     packSize: 'To be updated',
     composition:
@@ -147,10 +171,11 @@ export const products: Product[] = [
     id: 'rg-grow',
     name: 'RG-GROW',
     slug: 'rg-grow',
-    categorySlug: 'gynae-range',
-    shortDescription: 'Sachet product from AJ Trade Link gynae range for professional enquiries.',
+    categorySlug: 'gynaecology',
+    shortDescription: 'Sachet product from AJ Trade Link portfolio for professional enquiries.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages['rg-grow'][0],
+    images: [...medicineImages['rg-grow']],
     form: 'Sachet',
     packSize: 'To be updated',
     composition: 'L-Arginine 3 gm, DHA 20% 200 mg, Proanthocyanidin 75 mg, Vitamin B6 2 mg, and Folic Acid 200 mcg.',
@@ -164,10 +189,11 @@ export const products: Product[] = [
     id: 'pregnafert',
     name: 'Pregnafert',
     slug: 'pregnafert',
-    categorySlug: 'gynae-range',
-    shortDescription: 'Tablet product from AJ Trade Link gynae range for professional enquiries.',
+    categorySlug: 'gynaecology',
+    shortDescription: 'Tablet product from AJ Trade Link portfolio for professional enquiries.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages.pregnafert[0],
+    images: [...medicineImages.pregnafert],
     form: 'Tablet',
     packSize: 'To be updated',
     composition:
@@ -182,10 +208,11 @@ export const products: Product[] = [
     id: 'spermogain',
     name: 'Spermogain',
     slug: 'spermogain',
-    categorySlug: 'gynae-range',
-    shortDescription: 'Capsule product from AJ Trade Link gynae range for professional enquiries.',
+    categorySlug: 'urology',
+    shortDescription: 'Capsule product from AJ Trade Link portfolio for professional enquiries.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages.spermogain[0],
+    images: [...medicineImages.spermogain],
     form: 'Capsule',
     packSize: 'To be updated',
     composition:
@@ -200,16 +227,18 @@ export const products: Product[] = [
     id: 'emfoli-dha',
     name: 'Emfoli-DHA',
     slug: 'emfoli-dha',
-    categorySlug: 'gynae-range',
-    shortDescription: 'Softgel capsule product from AJ Trade Link gynae range for professional enquiries.',
+    categorySlug: 'gynaecology',
+    shortDescription: 'Softgel capsule product from AJ Trade Link portfolio for professional enquiries.',
     overview: approvedDetailsNote,
-    image: approvedImagePlaceholder,
+    image: medicineImages['emfoli-dha'][0],
+    images: [...medicineImages['emfoli-dha']],
     form: 'Softgel Capsule',
-    packSize: 'To be updated',
-    composition: 'L-Methylfolate 800 mcg, Cyanocobalamin 15 mcg, Pyridoxal-5 Phosphate 0.5 mg, and Docosahexaenoic Acid 200 mg.',
-    manufacturer: manufacturerNote,
-    availability: 'Subject to confirmation',
-    registrationStatus: 'To be updated if applicable',
+    packSize: '',
+    composition:
+      'L-Methylfolate 800 mcg, Cyanocobalamin 15 mcg, Pyridoxal-5 Phosphate 0.5 mg, and Docosahexaenoic Acid 200 mg.',
+    manufacturer: '',
+    availability: '',
+    registrationStatus: '',
     seoTitle: 'Emfoli-DHA Softgel Capsule | AJ Trade Link',
     seoDescription: 'Emfoli-DHA softgel capsule product information from AJ Trade Link for professional enquiries.'
   }
@@ -218,4 +247,6 @@ export const products: Product[] = [
 export const getProductBySlug = (slug: string) => products.find((product) => product.slug === slug)
 
 export const getProductsByCategory = (categorySlug: string) =>
-  products.filter((product) => product.categorySlug === categorySlug)
+  getCategoryBySlug(categorySlug)?.productSlugs
+    .map((productSlug) => getProductBySlug(productSlug))
+    .filter((product): product is Product => Boolean(product)) || products.filter((product) => product.categorySlug === categorySlug)

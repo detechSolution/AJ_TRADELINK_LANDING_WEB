@@ -17,8 +17,5 @@ defineProps<{
       <p>{{ category.description }}</p>
       <NuxtLink :to="`/portfolio/${category.slug}`" class="text-link">View Products</NuxtLink>
     </div>
-    <div class="card-media category-media">
-      <NuxtImg :src="category.image" :alt="`${category.name} placeholder image`" loading="lazy" width="420" height="260" />
-    </div>
   </article>
 </template>

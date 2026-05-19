@@ -18,6 +18,36 @@ export default defineNuxtConfig({
   modules: ['@nuxt/image'],
   css: ['~/assets/css/main.css'],
   routeRules: {
+    '/_ipx/**': {
+      headers: {
+        ...securityHeaders,
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
+    '/banner-img/**': {
+      headers: {
+        ...securityHeaders,
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
+    '/medicine/**': {
+      headers: {
+        ...securityHeaders,
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
+    '/founder/**': {
+      headers: {
+        ...securityHeaders,
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
+    '/images/**': {
+      headers: {
+        ...securityHeaders,
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
     '/**': {
       headers: securityHeaders
     }
@@ -40,17 +70,18 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://www.ajtradelink.com',
+      siteUrl: 'https://www.ajtradelink.com',
       companyName: 'AJ Trade Link',
-      whatsappNumber: process.env.NUXT_PUBLIC_WHATSAPP_NUMBER || '9779800000000',
-      contactEmail: process.env.NUXT_PUBLIC_CONTACT_EMAIL || 'info@ajtradelink.com',
-      contactPhone: process.env.NUXT_PUBLIC_CONTACT_PHONE || '+977 9800000000',
-      companyAddress: process.env.NUXT_PUBLIC_COMPANY_ADDRESS || 'Kathmandu, Nepal'
+      whatsappNumber: '9779841477198',
+      contactEmail:  'ajtradelink2019@gmail.com',
+      contactPhone:  '01-5927198, +977-9841477198',
+      contactPhoneHref:  '+9779841477198',
+      companyAddress:  'Budhanilkantha-10, Kathmandu, Kapan, Nepal.'
     }
   },
   vite: {
     server: {
-      allowedHosts: ['95c6-2404-7c00-41-74a3-343e-beb9-11ec-bc3b.ngrok-free.app']
+      allowedHosts: ['cdd4-2404-7c00-41-5e0d-785b-10a7-6c8e-e723.ngrok-free.app']
     }
   },
   nitro: {
@@ -60,6 +91,15 @@ export default defineNuxtConfig({
     }
   },
   image: {
-    quality: 82
+    quality: 82,
+    format: ['webp', 'jpg'],
+    screens: {
+      xs: 320,
+      sm: 640,
+      md: 768,
+      lg: 1024,
+      xl: 1280,
+      xxl: 1536
+    }
   }
 })

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { products } from '~/data/products'
 import { Autoplay, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import 'swiper/css'
@@ -33,8 +32,16 @@ const props = withDefaults(
   }
 )
 
-const heroProducts = products.slice(0, 5)
+const heroImages = [
+  { src: '/banner-img/banner-1.jpeg', alt: 'AJ Trade Link healthcare banner 1' },
+  { src: '/banner-img/banner-2.jpeg', alt: 'AJ Trade Link healthcare banner 2' },
+  // { src: '/banner-img/banner-3.png', alt: 'AJ Trade Link healthcare banner 3' }
+]
 const swiperModules = [Autoplay, Navigation, Pagination]
+
+useHead(() => ({
+  link: props.carousel ? [{ rel: 'preload', as: 'image', href: heroImages[0]?.src }] : []
+}))
 </script>
 
 <template>
@@ -43,32 +50,35 @@ const swiperModules = [Autoplay, Navigation, Pagination]
       class="hero-swiper"
       :modules="swiperModules"
       :slides-per-view="1"
-      :loop="heroProducts.length > 1"
+      :loop="heroImages.length > 1"
       :speed="1200"
       :grab-cursor="true"
       :pagination="{ clickable: true }"
       :navigation="true"
       :autoplay="{ delay: 12000, disableOnInteraction: false, pauseOnMouseEnter: true }"
     >
-      <SwiperSlide v-for="product in heroProducts" :key="product.id" class="hero-full-slide">
+      <SwiperSlide v-for="(imageItem, index) in heroImages" :key="imageItem.src" class="hero-full-slide">
         <img
           class="hero-full-placeholder"
-          src="https://placehold.co/1600x620"
-          :alt="product.name"
+          :src="imageItem.src"
+          :alt="imageItem.alt"
           width="1600"
           height="620"
+          :loading="index === 0 ? 'eager' : 'lazy'"
+          :fetchpriority="index === 0 ? 'high' : 'auto'"
+          decoding="async"
           draggable="false"
-        >
+        />
       </SwiperSlide>
     </Swiper>
   </section>
 
-  <section v-else class="hero" :class="{ 'hero-centered': centered }">
+  <section v-else class="page-pattern-banner" :class="{ 'hero-centered': centered }">
     <div class="container hero-grid">
       <div class="hero-copy">
         <p v-if="eyebrow" class="eyebrow">{{ eyebrow }}</p>
         <h1>{{ title }}</h1>
-        <p>{{ subtitle }}</p>
+        <!-- <p>{{ subtitle }}</p> -->
         <div v-if="primaryLabel || secondaryLabel" class="hero-actions">
           <NuxtLink v-if="primaryLabel && primaryTo" :to="primaryTo" class="button">{{ primaryLabel }}</NuxtLink>
           <NuxtLink v-if="secondaryLabel && secondaryTo" :to="secondaryTo" class="button button-secondary">
@@ -78,7 +88,16 @@ const swiperModules = [Autoplay, Navigation, Pagination]
       </div>
 
       <div v-if="!centered" class="hero-visual" aria-label="Visual placeholder">
-        <NuxtImg :src="image" :alt="imageAlt" loading="eager" width="560" height="420" densities="x1" />
+        <NuxtImg
+          :src="image"
+          :alt="imageAlt"
+          loading="eager"
+          width="560"
+          height="420"
+          sizes="sm:100vw md:50vw lg:560px"
+          densities="x1"
+          format="webp"
+        />
       </div>
     </div>
   </section>

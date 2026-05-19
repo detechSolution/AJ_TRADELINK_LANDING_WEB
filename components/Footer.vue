@@ -61,10 +61,10 @@ const socialLinks = computed(() => [
       </section>
 
       <section aria-labelledby="footer-contact">
-        <h2 id="footer-contact">Contact</h2>
+        <h2 id="footer-contact">Contact Us</h2>
         <ul>
           <li>{{ config.public.companyAddress }}</li>
-          <li><a :href="`tel:${config.public.contactPhone}`">{{ config.public.contactPhone }}</a></li>
+          <li><a :href="`tel:${config.public.contactPhoneHref}`">{{ config.public.contactPhone }}</a></li>
           <li><a :href="`mailto:${config.public.contactEmail}`">{{ config.public.contactEmail }}</a></li>
         </ul>
         <div class="footer-socials" aria-label="Social media links">
@@ -94,8 +94,8 @@ const socialLinks = computed(() => [
 
     <div class="footer-bottom">
       <p>
-        Copyright &copy; 2026 AJ Trade Link. All rights reserved. developed by
-        <a href="https://detech.com.np/" target="_blank" rel="noopener">Detech Solutions</a>
+        Copyright &copy; 2026 AJ Trade Link. All rights reserved. Developed by
+        <a href="https://detech.com.np/" target="_blank" rel="noopener">Detech Solution</a>
       </p>
     </div>
   </footer>

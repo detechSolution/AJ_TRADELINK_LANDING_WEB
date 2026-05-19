@@ -13,7 +13,7 @@ withDefaults(
 </script>
 
 <template>
-  <div class="section-title" :class="`section-title-${align}`">
+  <div class="section-title " :class="`section-title-${align}`">
     <h2>{{ title }}</h2>
     <p v-if="description">{{ description }}</p>
   </div>

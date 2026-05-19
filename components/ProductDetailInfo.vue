@@ -1,45 +1,36 @@
 <script setup lang="ts">
 import type { Product } from '~/data/products'
 
-defineProps<{
+const props = defineProps<{
   product: Product
   categoryName: string
 }>()
+
+const placeholderPatterns = ['subject to confirmation', 'to be updated', 'to be confirmed']
+
+const hasUsableValue = (value: string) => {
+  const normalizedValue = value.trim().toLowerCase()
+  return Boolean(normalizedValue) && !placeholderPatterns.some((pattern) => normalizedValue.includes(pattern))
+}
+
+const productInfoRows = computed(() =>
+  [
+    { label: 'Product Name', value: props.product.name },
+    { label: 'Category', value: props.categoryName },
+    { label: 'Form', value: props.product.form },
+    { label: 'Pack Size', value: props.product.packSize },
+    { label: 'Manufacturer', value: props.product.manufacturer },
+    { label: 'Availability', value: props.product.availability },
+    { label: 'Registration Status', value: props.product.registrationStatus }
+  ].filter((row) => hasUsableValue(row.value))
+)
 </script>
 
 <template>
   <div class="info-table" role="table" aria-label="Product key information">
-    <div role="row">
-      <span role="cell">Product Name</span>
-      <strong role="cell">{{ product.name }}</strong>
-    </div>
-    <div role="row">
-      <span role="cell">Category</span>
-      <strong role="cell">{{ categoryName }}</strong>
-    </div>
-    <div role="row">
-      <span role="cell">Form</span>
-      <strong role="cell">{{ product.form }}</strong>
-    </div>
-    <div role="row">
-      <span role="cell">Pack Size</span>
-      <strong role="cell">{{ product.packSize }}</strong>
-    </div>
-    <div role="row">
-      <span role="cell">Composition</span>
-      <strong role="cell">{{ product.composition }}</strong>
-    </div>
-    <div role="row">
-      <span role="cell">Manufacturer</span>
-      <strong role="cell">{{ product.manufacturer }}</strong>
-    </div>
-    <div role="row">
-      <span role="cell">Availability</span>
-      <strong role="cell">{{ product.availability }}</strong>
-    </div>
-    <div role="row">
-      <span role="cell">Registration Status</span>
-      <strong role="cell">{{ product.registrationStatus }}</strong>
+    <div v-for="row in productInfoRows" :key="row.label" role="row">
+      <span role="cell">{{ row.label }}</span>
+      <strong role="cell">{{ row.value }}</strong>
     </div>
   </div>
 </template>

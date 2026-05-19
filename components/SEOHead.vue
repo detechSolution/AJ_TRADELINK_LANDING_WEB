@@ -5,11 +5,13 @@ const props = withDefaults(
     description: string
     path?: string
     image?: string
+    type?: 'website' | 'article' | 'product'
     schema?: Record<string, unknown> | Record<string, unknown>[]
   }>(),
   {
     path: '/',
     image: '/images/placeholders/og-placeholder.svg',
+    type: 'website',
     schema: undefined
   }
 )
