@@ -105,7 +105,7 @@ const strategies = [
       </div>
       <figure class="about-profile-image">
         <img
-          src="/founder/meeting.jpeg"
+          src="/founder/team.jpg"
           alt="AJ Trade Link team discussion and annual review meeting"
           width="1600"
           height="1200"
@@ -177,7 +177,7 @@ const strategies = [
           width="2048"
           height="2048"
         />
-        <figcaption>Founder, AJ Trade Link</figcaption>
+        <!-- <figcaption>Founder, AJ Trade Link</figcaption> -->
       </figure>
       <div class="about-prose">
         <p class="eyebrow">Founder Message</p>

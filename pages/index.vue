@@ -88,7 +88,7 @@ const websiteSchema = {
     <div class="container home-profile-feature">
       <figure class="home-profile-image">
         <img
-          src="/founder/meeting.jpeg"
+          src="/founder/meeting.JPG"
           alt="AJ Trade Link team meeting and annual business review"
           width="1600"
           height="1200"

@@ -1450,6 +1450,7 @@ button {
 
 .about-prose p + p {
   margin-top: 16px;
+  text-align: justify;
 }
 
 .about-profile-feature {
