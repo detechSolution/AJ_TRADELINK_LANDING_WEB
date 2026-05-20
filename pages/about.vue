@@ -17,17 +17,17 @@ const metrics = [
 const statements = [
   {
     title: "Our Mission",
-    marker: "M",
+    icon: "mission",
     text: "To provide safe, effective, and quality Nutraceutical, Cosmeceutical, and Wellness products that enhance health, confidence, and quality of life while maintaining professionalism, ethics, and customer care.",
   },
   {
     title: "Our Vision",
-    marker: "V",
+    icon: "vision",
     text: "To become one of Nepal's most trusted healthcare and wellness marketing companies by continuously delivering innovative products, strong partnerships, and lasting value.",
   },
   {
     title: "Our Values",
-    marker: "Q",
+    icon: "values",
     text: "We work with quality, integrity, customer focus, ethical practice, and a commitment to sustainable growth for healthcare professionals, partners, consumers, and society.",
   },
 ];
@@ -73,7 +73,7 @@ const strategies = [
 
   <section class="page-pattern-banner">
     <div class="container">
-      <h1>About Us</h1>
+      <h1>ABOUT US</h1>
     </div>
   </section>
 
@@ -84,7 +84,7 @@ const strategies = [
         <h1>About <span>AJ Trade Link</span></h1>
         <div class="about-prose">
           <p>
-            AJ Trade Link is engaged in the marketing and distribution of
+            <b>AJ Trade Link</b> is engaged in the marketing and distribution of
             high-quality Nutraceutical, Cosmeceutical, and Wellness products
             across Nepal.
           </p>
@@ -96,7 +96,7 @@ const strategies = [
           </p>
           <p>
             Backed by professional experience in reputed pharmaceutical
-            companies, AJ Trade Link combines industry knowledge, market
+            companies, <b>AJ Trade Link</b> combines industry knowledge, market
             understanding, and practical expertise to build trusted
             relationships with healthcare professionals, business partners, and
             consumers.
@@ -115,14 +115,51 @@ const strategies = [
   </section>
 
   <section class="section">
-    <div class="container">
+    <div class="container about-statement-feature">
+      <figure class="about-statement-image">
+        <img
+          src="/founder/award.JPG"
+          alt="AJ Trade Link award ceremony"
+          width="1600"
+          height="1200"
+        />
+      </figure>
       <div class="about-statement-card-grid">
         <article
           v-for="statement in statements"
           :key="statement.title"
           class="about-statement-card"
         >
-          <span aria-hidden="true">{{ statement.marker }}</span>
+          <span class="about-statement-icon" aria-hidden="true">
+            <svg
+              v-if="statement.icon === 'mission'"
+              viewBox="0 0 24 24"
+              fill="none"
+              focusable="false"
+            >
+              <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
+              <path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+              <path d="M12 12h7" />
+            </svg>
+            <svg
+              v-else-if="statement.icon === 'vision'"
+              viewBox="0 0 24 24"
+              fill="none"
+              focusable="false"
+            >
+              <path d="M3 12s3.4-5.5 9-5.5 9 5.5 9 5.5-3.4 5.5-9 5.5S3 12 3 12Z" />
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+            </svg>
+            <svg
+              v-else
+              viewBox="0 0 24 24"
+              fill="none"
+              focusable="false"
+            >
+              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+              <path d="M9.5 11.5h5" />
+            </svg>
+          </span>
           <h2>{{ statement.title }}</h2>
           <p>{{ statement.text }}</p>
         </article>
@@ -185,7 +222,7 @@ const strategies = [
           Our journey is guided by trust, ethical practice, and continuous
           improvement.
         </h2>
-        <p>Welcome to AJ Trade Link.</p>
+        <p>Welcome to <b>AJ Trade Link.</b></p>
         <p>
           Since our establishment in 2076 B.S., our objective has been to
           contribute meaningfully to Nepal's growing healthcare and wellness

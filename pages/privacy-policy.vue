@@ -30,7 +30,7 @@
       <article>
         <h2>Contact Form Data</h2>
         <p>
-          Contact form submissions are intended for professional communication with AJ Trade Link. Do not submit sensitive
+          Contact form submissions are intended for professional communication with <b>AJ Trade Link.</b> Do not submit sensitive
           medical information through the website form.
         </p>
       </article>

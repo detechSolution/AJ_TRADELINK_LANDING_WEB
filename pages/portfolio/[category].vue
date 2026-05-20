@@ -71,8 +71,8 @@ const breadcrumbItems = [
   <section class="section">
     <div class="container">
       <SectionTitle
-        title="Products"
-        description="Browse products in this category for professional information and enquiries."
+        title="PRODUCTS"
+        description="Browse products in this category for professional information and inquiries."
         align="center"
       />
       <div class="card-grid products-grid">
@@ -83,16 +83,6 @@ const breadcrumbItems = [
           :category-name="category.name"
         />
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container content-narrow">
-      <SectionTitle :title="`${category.name} Information`" />
-      <p>
-        This category includes healthcare products presented for professional
-        business communication, product enquiries, and distribution discussions.
-      </p>
     </div>
   </section>
 

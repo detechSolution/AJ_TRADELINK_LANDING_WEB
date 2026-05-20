@@ -22,7 +22,6 @@ if (!category) {
   throw createError({ statusCode: 404, statusMessage: 'Product category not found' })
 }
 
-const relatedProducts = getProductsByCategory(category.slug).filter((item) => item.id !== product.id).slice(0, 3)
 const productSwiperModules = [Navigation, Pagination]
 const isZooming = ref(false)
 const zoomPosition = reactive({ x: 50, y: 50 })
@@ -194,26 +193,4 @@ const productSchema = {
       </div>
     </div>
   </section>
-
-  <section v-if="relatedProducts.length" class="section">
-    <div class="container">
-      <SectionTitle title="Related Products" description="Explore other products from the same category." align="center" />
-      <div class="card-grid products-grid">
-        <ProductCard
-          v-for="relatedProduct in relatedProducts"
-          :key="relatedProduct.id"
-          :product="relatedProduct"
-          :category-name="category.name"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- <CTASection
-    title="Interested in this product?"
-    primary-label="Send Product Enquiry"
-    primary-to="/contact"
-    secondary-label="Chat on WhatsApp"
-    :secondary-href="whatsappHref"
-  /> -->
 </template>

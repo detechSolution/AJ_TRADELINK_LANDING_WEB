@@ -3,8 +3,6 @@ import { categories } from "~/data/categories";
 import { products } from "~/data/products";
 
 const config = useRuntimeConfig();
-const featuredProducts = products.slice(0, 6);
-const featuredCategories = categories.slice(0, 3);
 
 const whatsappHref = computed(() => {
   const text = encodeURIComponent(
@@ -97,12 +95,12 @@ const websiteSchema = {
       <div class="home-profile-copy">
         <h2>Premium Corporate Introduction</h2>
         <p class="home-profile-lead">
-          AJ Trade Link bridges innovation and wellness through trusted
+          <b>AJ Trade Link</b> bridges innovation and wellness through trusted
           healthcare solutions.
         </p>
         <div class="about-prose">
           <p>
-            AJ Trade Link is an emerging healthcare and wellness marketing
+            <b>AJ Trade Link</b> is an emerging healthcare and wellness marketing
             company in Nepal dedicated to delivering quality Nutraceutical,
             Cosmeceutical, and Wellness products. Guided by professionalism,
             integrity, and industry expertise, we aim to bridge innovation and
@@ -122,35 +120,13 @@ const websiteSchema = {
   <section class="section">
     <div class="container">
       <SectionTitle
-        title="Our Portfolio"
-        description="Explore our product portfolio by therapeutic segment."
-        align="center"
-      />
-      <div class="card-grid category-feature-grid portfolio-preview-grid">
-        <CategoryCard
-          v-for="category in featuredCategories"
-          :key="category.id"
-          :category="category"
-        />
-      </div>
-      <div class="section-actions">
-        <NuxtLink to="/portfolio" class="button button-secondary"
-          >Show All Portfolio</NuxtLink
-        >
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <SectionTitle
-        title="Selected Product Information"
+        title="Our Product Information"
         description="Explore selected products from the AJ Trade Link portfolio."
         align="center"
       />
       <div class="card-grid products-grid">
         <ProductCard
-          v-for="product in featuredProducts"
+          v-for="product in products"
           :key="product.id"
           :product="product"
           :category-name="categoryName(product.categorySlug)"

@@ -209,7 +209,7 @@ watch(
             About Us
           </NuxtLink>
         </div>
-        <NuxtLink to="/contact" class="button button-small desktop-nav-link" @click="closeMenu">Enquire Now</NuxtLink>
+        <NuxtLink to="/contact" class="button button-small desktop-nav-link" @click="closeMenu">Contact Us</NuxtLink>
       </nav>
     </div>
   </header>

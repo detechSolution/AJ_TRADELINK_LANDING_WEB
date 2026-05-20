@@ -62,10 +62,27 @@ const socialLinks = computed(() => [
 
       <section aria-labelledby="footer-contact">
         <h2 id="footer-contact">Contact Us</h2>
-        <ul>
-          <li>{{ config.public.companyAddress }}</li>
-          <li><a :href="`tel:${config.public.contactPhoneHref}`">{{ config.public.contactPhone }}</a></li>
-          <li><a :href="`mailto:${config.public.contactEmail}`">{{ config.public.contactEmail }}</a></li>
+        <ul class="footer-contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12Z" />
+              <path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+            </svg>
+            <span>{{ config.public.companyAddress }}</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.7 19.7 0 0 1-8.6-3.1 19.3 19.3 0 0 1-6-6A19.7 19.7 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.7.6 2.5a2 2 0 0 1-.5 2.1L8 9.5a16 16 0 0 0 6.5 6.5l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.6.5 2.5.6A2 2 0 0 1 22 16.9Z" />
+            </svg>
+            <a :href="`tel:${config.public.contactPhoneHref}`">{{ config.public.contactPhone }}</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+              <path d="m22 7-10 6L2 7" />
+            </svg>
+            <a :href="`mailto:${config.public.contactEmail}`">{{ config.public.contactEmail }}</a>
+          </li>
         </ul>
         <div class="footer-socials" aria-label="Social media links">
           <a

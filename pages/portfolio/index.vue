@@ -29,15 +29,15 @@ const portfolioSchema = {
 
   <section class="page-pattern-banner">
     <div class="container">
-      <h1>Product Portfolio</h1>
+      <h1>PRODUCT PORTFOLIO</h1>
     </div>
   </section>
 
   <section style="padding-bottom: 40px">
     <section class="section">
-      <div class="portfolio-description-panel">
+      <div class="portfolio-description-panel container">
         <div class="portfolio-description-copy">
-          <h2>Healthcare solutions represented with clarity and care.</h2>
+          <h2 class="">Healthcare solutions represented with clarity and care.</h2>
           <p>
             <b>AJ Trade Link</b> is a dynamic domestic marketing company
             committed to delivering quality, affordable, and evidence-based
@@ -54,7 +54,7 @@ const portfolioSchema = {
           <p>
             Our expanding portfolio covers key therapeutic segments including
             gynecology, medicine, gastroenterology, urology, cardiology,
-            orthopedics, oncology, and wellness care. AJ Trade Link is also
+            orthopedics, oncology, and wellness care. <b>AJ Trade Link</b> is also
             planning to expand into cosmeceutical and surgical product divisions
             in the near future.
           </p>

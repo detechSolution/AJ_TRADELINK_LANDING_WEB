@@ -37,7 +37,7 @@ const contactSchema = {
   />
 
   <HeroSection
-    title="Contact Us"
+    title="CONTACT US"
     subtitle="Get in touch for product enquiries, partnership opportunities, and business communication."
     centered
   />

@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
         </div>
         <div v-else class="whatsapp-message">
           <strong>AJ Trade Link</strong>
-          <p>Welcome to AJ Trade Link. How can we help you?</p>
+          <p>Welcome to <b>AJ Trade Link.</b> How can we help you?</p>
           <time>12:01 PM</time>
         </div>
       </div>

@@ -77,7 +77,7 @@ useHead(() => ({
     <div class="container hero-grid">
       <div class="hero-copy">
         <p v-if="eyebrow" class="eyebrow">{{ eyebrow }}</p>
-        <h1>{{ title }}</h1>
+        <h1 >{{ title }}</h1>
         <!-- <p>{{ subtitle }}</p> -->
         <div v-if="primaryLabel || secondaryLabel" class="hero-actions">
           <NuxtLink v-if="primaryLabel && primaryTo" :to="primaryTo" class="button">{{ primaryLabel }}</NuxtLink>

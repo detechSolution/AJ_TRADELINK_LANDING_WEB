@@ -34,10 +34,7 @@ defineProps<{
         />
       </div>
       <div class="card-body">
-        <p class="meta-text">{{ categoryName }}</p>
         <h3>{{ product.name }}</h3>
-        <p>{{ product.shortDescription }}</p>
-        <span class="text-link">View Details</span>
       </div>
     </NuxtLink>
   </article>
