@@ -184,11 +184,6 @@ const productSchema = {
               </p>
             </section>
           </div>
-
-          <div class="hero-actions product-detail-actions">
-            <NuxtLink to="/contact" class="button">Send Enquiry</NuxtLink>
-            <a :href="whatsappHref" target="_blank" rel="noopener" class="button button-secondary">Chat on WhatsApp</a>
-          </div>
         </div>
       </div>
     </div>

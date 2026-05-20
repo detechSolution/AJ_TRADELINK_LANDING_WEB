@@ -82,9 +82,4 @@ const portfolioSchema = {
     </div>
   </section>
 
-  <!-- <CTASection
-    title="Need product information?"
-    primary-label="Send Enquiry"
-    primary-to="/contact"
-  /> -->
 </template>

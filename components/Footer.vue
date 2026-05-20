@@ -83,6 +83,28 @@ const socialLinks = computed(() => [
             </svg>
             <a :href="`mailto:${config.public.contactEmail}`">{{ config.public.contactEmail }}</a>
           </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span>
+              <strong>Opening Time</strong>
+              Sunday to Friday<br />
+              Business hours: 10:30 am-5:30 pm
+            </span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <path d="M3 10h18" />
+              <path d="M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+              <path d="m9 15 6 6" />
+              <path d="m15 15-6 6" />
+            </svg>
+            <span>Saturday: Closed</span>
+          </li>
         </ul>
         <div class="footer-socials" aria-label="Social media links">
           <a

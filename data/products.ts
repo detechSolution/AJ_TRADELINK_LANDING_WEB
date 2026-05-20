@@ -223,25 +223,25 @@ export const products: Product[] = [
     seoTitle: 'Spermogain Capsule | AJ Trade Link',
     seoDescription: 'Spermogain capsule product information from AJ Trade Link for professional enquiries.'
   },
-  {
-    id: 'emfoli-dha',
-    name: 'Emfoli-DHA',
-    slug: 'emfoli-dha',
-    categorySlug: 'gynaecology',
-    shortDescription: 'Softgel capsule product from AJ Trade Link portfolio for professional enquiries.',
-    overview: approvedDetailsNote,
-    image: medicineImages['emfoli-dha'][0],
-    images: [...medicineImages['emfoli-dha']],
-    form: 'Softgel Capsule',
-    packSize: '',
-    composition:
-      'L-Methylfolate 800 mcg, Cyanocobalamin 15 mcg, Pyridoxal-5 Phosphate 0.5 mg, and Docosahexaenoic Acid 200 mg.',
-    manufacturer: '',
-    availability: '',
-    registrationStatus: '',
-    seoTitle: 'Emfoli-DHA Softgel Capsule | AJ Trade Link',
-    seoDescription: 'Emfoli-DHA softgel capsule product information from AJ Trade Link for professional enquiries.'
-  }
+  // {
+  //   id: 'emfoli-dha',
+  //   name: 'Emfoli-DHA',
+  //   slug: 'emfoli-dha',
+  //   categorySlug: 'gynaecology',
+  //   shortDescription: 'Softgel capsule product from AJ Trade Link portfolio for professional enquiries.',
+  //   overview: approvedDetailsNote,
+  //   image: medicineImages['emfoli-dha'][0],
+  //   images: [...medicineImages['emfoli-dha']],
+  //   form: 'Softgel Capsule',
+  //   packSize: '',
+  //   composition:
+  //     'L-Methylfolate 800 mcg, Cyanocobalamin 15 mcg, Pyridoxal-5 Phosphate 0.5 mg, and Docosahexaenoic Acid 200 mg.',
+  //   manufacturer: '',
+  //   availability: '',
+  //   registrationStatus: '',
+  //   seoTitle: 'Emfoli-DHA Softgel Capsule | AJ Trade Link',
+  //   seoDescription: 'Emfoli-DHA softgel capsule product information from AJ Trade Link for professional enquiries.'
+  // }
 ]
 
 export const getProductBySlug = (slug: string) => products.find((product) => product.slug === slug)

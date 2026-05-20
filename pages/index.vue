@@ -112,6 +112,7 @@ const websiteSchema = {
             professionals, partners, and customers while contributing to
             healthier communities and sustainable growth.
           </p>
+          <a class="read-more" href="/about"><b>read more</b></a>
         </div>
       </div>
     </div>
