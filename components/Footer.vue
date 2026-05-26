@@ -152,7 +152,7 @@ const socialLinks = computed(() => [
       <p>
         Copyright &copy; 2026 AJ Trade Link. All rights reserved. Developed by
         <a href="https://detech.com.np?utm_source=aj_trade_link" target="_blank" rel="noopener"
-          >Detech Solution</a
+          >Detech Solution Pvt.Ltd</a
         >
       </p>
     </div>
