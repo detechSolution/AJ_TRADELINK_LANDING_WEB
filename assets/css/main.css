@@ -547,7 +547,7 @@ button {
 
 .hero-full-carousel {
   position: relative;
-  min-height: clamp(420px, 56vw, 680px);
+  min-height: clamp(420px, 42vw, 800px);
   padding: 0;
   overflow: hidden;
   background: var(--color-white);
@@ -565,10 +565,15 @@ button {
 
 .hero-full-placeholder {
   width: 100%;
-  height: clamp(420px, 56vw, 680px);
+  height: clamp(420px, 42vw, 800px);
   object-fit: cover;
   object-position: center 45%;
   pointer-events: none;
+}
+
+.hero-full-placeholder-2 {
+  object-fit: cover;
+  object-position: center 38%;
 }
 
 .hero-swiper .swiper-button-prev,
@@ -655,7 +660,7 @@ button {
 }
 
 .section {
-  padding: clamp(50px, 7vw, 42px) 0;
+  padding: clamp(32px, 7vw, 42px) 0;
 }
 
 .page-pattern-banner {
@@ -888,9 +893,13 @@ button {
   text-align: center;
 }
 
-.read-more:hover{
-  text-decoration: underline;
-  color: var(--color-brand-500);
+.read-more {
+  width: fit-content;
+  margin-top: 18px;
+}
+
+.read-more:hover {
+  text-decoration: none;
 }
 .category-feature-grid .category-card {
   display: grid;
@@ -2162,6 +2171,187 @@ button {
   max-width: 100%;
 }
 
+.product-detail-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-grey-700);
+  line-height: 1.7;
+}
+
+.product-education-section {
+  padding-top: clamp(38px, 5vw, 64px);
+  background: var(--color-white);
+  border-top: 1px solid var(--color-grey-100);
+}
+
+.product-education-header {
+  display: grid;
+  gap: 8px;
+  max-width: 760px;
+  margin-bottom: clamp(22px, 4vw, 34px);
+}
+
+.product-education-header span {
+  color: var(--color-brand-700);
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.product-education-header h2 {
+  color: var(--color-green-900);
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+  line-height: 1.15;
+}
+
+.product-summary-grid,
+.product-clinical-grid,
+.product-guidance-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.product-intro-panel {
+  display: grid;
+  gap: 24px;
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--color-grey-100);
+  border-bottom: 1px solid var(--color-grey-100);
+}
+
+.product-intro-copy {
+  max-width: 860px;
+}
+
+.product-intro-copy h3 {
+  margin-bottom: 10px;
+  color: var(--color-green-900);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.product-intro-copy p {
+  margin: 0;
+  color: var(--color-grey-700);
+  line-height: 1.8;
+}
+
+.product-faq-list {
+  display: grid;
+  border-bottom: 1px solid var(--color-grey-100);
+}
+
+.product-faq-item {
+  border-top: 1px solid var(--color-grey-100);
+}
+
+.product-faq-item summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  color: var(--color-green-900);
+  font-weight: 900;
+  cursor: pointer;
+  list-style: none;
+}
+
+.product-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-faq-item summary::after {
+  content: "+";
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: var(--color-brand-700);
+  font-size: 1.25rem;
+  line-height: 1;
+  border: 1px solid var(--color-grey-100);
+  border-radius: 50%;
+}
+
+.product-faq-item[open] summary::after {
+  content: "-";
+}
+
+.product-faq-content {
+  max-width: 880px;
+  padding: 0 0 22px;
+}
+
+.product-faq-content p {
+  margin: 0;
+  color: var(--color-grey-700);
+  line-height: 1.75;
+}
+
+.product-summary-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  align-items: stretch;
+  padding: 24px 0;
+  margin-bottom: 18px;
+  border-top: 1px solid var(--color-grey-100);
+  border-bottom: 1px solid var(--color-grey-100);
+}
+
+.product-clinical-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-grey-100);
+}
+
+.product-guidance-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--color-grey-100);
+}
+
+.product-info-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.product-clinical-grid .product-info-card,
+.product-guidance-grid .product-info-card {
+  padding: 22px 0;
+  border-top: 1px solid var(--color-grey-100);
+}
+
+.product-info-card h3 {
+  color: var(--color-green-900);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.product-info-card p {
+  margin: 0;
+  color: var(--color-grey-700);
+  line-height: 1.75;
+}
+
+.product-overview-card {
+  padding-right: clamp(18px, 4vw, 42px);
+}
+
+.product-composition-card,
+.product-disclaimer-card {
+  background: transparent;
+}
+
 .content-card {
   padding: clamp(22px, 3.5vw, 32px);
 }
@@ -3343,6 +3533,20 @@ textarea:focus {
     padding-top: 0;
   }
 
+  .product-summary-grid,
+  .product-clinical-grid,
+  .product-guidance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-summary-grid {
+    gap: 22px;
+  }
+
+  .product-overview-card {
+    padding-right: 0;
+  }
+
   .product-detail-panel:nth-child(2) {
     grid-row: auto;
   }
@@ -3445,11 +3649,19 @@ textarea:focus {
   }
 
   .hero-full-carousel {
-    min-height: clamp(260px, 78vw, 390px);
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .hero-swiper,
+  .hero-full-slide {
+    min-height: 0;
   }
 
   .hero-full-placeholder {
-    height: clamp(260px, 78vw, 390px);
+    height: auto;
+    aspect-ratio: 2.1;
+    object-fit: contain;
     object-position: center center;
   }
 
@@ -3463,7 +3675,7 @@ textarea:focus {
   }
 
   .page-pattern-banner h1 {
-    font-size: 2.35rem;
+    font-size: 1.85rem;
   }
 
   .brand {

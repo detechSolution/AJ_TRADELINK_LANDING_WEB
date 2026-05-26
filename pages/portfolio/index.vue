@@ -21,7 +21,7 @@ const portfolioSchema = {
 <template>
   <SEOHead
     title="Product Portfolio | AJ Trade Link"
-    description="Browse AJ Trade Link Nutraceutical, Cosmeceutical, and Wellness product categories for professional enquiries."
+    description="Browse AJ Trade Link Nutraceutical, Cosmeceutical, and Wellness product categories for professional inquiries."
     path="/portfolio"
     image="/medicine/rejuliv-140.jpg"
     :schema="portfolioSchema"
@@ -37,7 +37,9 @@ const portfolioSchema = {
     <section class="section">
       <div class="portfolio-description-panel container">
         <div class="portfolio-description-copy">
-          <h2 class="">Healthcare solutions represented with clarity and care.</h2>
+          <h2 class="">
+            Healthcare solutions represented with clarity and care.
+          </h2>
           <p>
             <b>AJ Trade Link</b> is a dynamic domestic marketing company
             committed to delivering quality, affordable, and evidence-based
@@ -54,9 +56,9 @@ const portfolioSchema = {
           <p>
             Our expanding portfolio covers key therapeutic segments including
             gynecology, medicine, gastroenterology, urology, cardiology,
-            orthopedics, oncology, and wellness care. <b>AJ Trade Link</b> is also
-            planning to expand into cosmeceutical and surgical product divisions
-            in the near future.
+            orthopedics, oncology, and wellness care. <b>AJ Trade Link</b> is
+            also planning to expand into cosmeceutical and surgical product
+            divisions in the near future.
           </p>
         </div>
       </div>
@@ -81,5 +83,4 @@ const portfolioSchema = {
       </div>
     </div>
   </section>
-
 </template>

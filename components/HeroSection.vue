@@ -34,8 +34,9 @@ const props = withDefaults(
 
 const heroImages = [
   { src: '/banner-img/banner-1.jpeg', alt: 'AJ Trade Link healthcare banner 1' },
+  { src: '/banner-img/banner-4.jpg', alt: 'AJ Trade Link healthcare banner 3' },
+  { src: '/banner-img/banner-3.jpg', alt: 'AJ Trade Link healthcare banner 3' },
   { src: '/banner-img/banner-2.jpeg', alt: 'AJ Trade Link healthcare banner 2' },
-  // { src: '/banner-img/banner-3.png', alt: 'AJ Trade Link healthcare banner 3' }
 ]
 const swiperModules = [Autoplay, Navigation, Pagination]
 
@@ -60,6 +61,7 @@ useHead(() => ({
       <SwiperSlide v-for="(imageItem, index) in heroImages" :key="imageItem.src" class="hero-full-slide">
         <img
           class="hero-full-placeholder"
+          :class="`hero-full-placeholder-${index + 1}`"
           :src="imageItem.src"
           :alt="imageItem.alt"
           width="1600"

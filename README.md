@@ -1,6 +1,6 @@
 # AJ Trade Link Website
 
-Corporate Nuxt 3 website for AJ Trade Link, focused on credibility, portfolio presentation, enquiry generation, and WhatsApp communication.
+Corporate Nuxt 3 website for AJ Trade Link, focused on credibility, portfolio presentation, inquiry generation, and WhatsApp communication.
 
 ## Run Locally
 

@@ -1,59 +1,69 @@
 <script setup lang="ts">
-import { categories } from '~/data/categories'
-import { products } from '~/data/products'
+import { categories } from "~/data/categories";
+import { products } from "~/data/products";
 
-const route = useRoute()
-const categoryName = (slug: string) => categories.find((category) => category.slug === slug)?.name || 'Product Portfolio'
+const route = useRoute();
+const categoryName = (slug: string) =>
+  categories.find((category) => category.slug === slug)?.name ||
+  "Product Portfolio";
 
 const normalizedForm = (form: string) => {
-  const value = form.toLowerCase()
+  const value = form.toLowerCase();
 
-  if (value.includes('softgel')) {
-    return 'softgel'
+  if (value.includes("softgel")) {
+    return "softgel";
   }
 
-  if (value.includes('capsule')) {
-    return 'capsule'
+  if (value.includes("capsule")) {
+    return "capsule";
   }
 
-  if (value.includes('sachet')) {
-    return 'sachet'
+  if (value.includes("sachet")) {
+    return "sachet";
   }
 
-  return 'tablet'
-}
+  return "tablet";
+};
 
 const formLabels: Record<string, string> = {
-  tablet: 'Tablet Products',
-  capsule: 'Capsule Products',
-  softgel: 'Softgel Capsule Products',
-  sachet: 'Sachet Products'
-}
+  tablet: "Tablet Products",
+  capsule: "Capsule Products",
+  softgel: "Softgel Capsule Products",
+  sachet: "Sachet Products",
+};
 
-const selectedForm = computed(() => String(route.query.form || ''))
+const selectedForm = computed(() => String(route.query.form || ""));
 const visibleProducts = computed(() =>
-  selectedForm.value ? products.filter((product) => normalizedForm(product.form) === selectedForm.value) : products
-)
-const productsTitle = computed(() => formLabels[selectedForm.value] || 'Product Portfolio')
-const config = useRuntimeConfig()
+  selectedForm.value
+    ? products.filter(
+        (product) => normalizedForm(product.form) === selectedForm.value
+      )
+    : products
+);
+const productsTitle = computed(
+  () => formLabels[selectedForm.value] || "Product Portfolio"
+);
+const config = useRuntimeConfig();
 
 const productListSchema = computed(() => ({
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
+  "@context": "https://schema.org",
+  "@type": "ItemList",
   name: productsTitle.value,
   itemListElement: visibleProducts.value.map((product, index) => ({
-    '@type': 'ListItem',
+    "@type": "ListItem",
     position: index + 1,
-    url: `${String(config.public.siteUrl).replace(/\/$/, '')}/products/${product.slug}`,
-    name: product.name
-  }))
-}))
+    url: `${String(config.public.siteUrl).replace(/\/$/, "")}/products/${
+      product.slug
+    }`,
+    name: product.name,
+  })),
+}));
 </script>
 
 <template>
   <SEOHead
     title="Our Products | AJ Trade Link"
-    description="Browse AJ Trade Link product portfolio for professional healthcare and wellness product enquiries."
+    description="Browse AJ Trade Link product portfolio for professional healthcare and wellness product inquiries."
     path="/products"
     image="/medicine/rejuliv-140.jpg"
     :schema="productListSchema"
@@ -61,7 +71,7 @@ const productListSchema = computed(() => ({
 
   <HeroSection
     title="Our Products"
-    subtitle="Browse AJ Trade Link products for professional information, product enquiries, and business communication."
+    subtitle="Browse AJ Trade Link products for professional information, product inquiries, and business communication."
     centered
   />
 
@@ -83,6 +93,9 @@ const productListSchema = computed(() => ({
     </div>
   </section>
 
-
-  <CTASection title="Need product information?" primary-label="Send Enquiry" primary-to="/contact" />
+  <CTASection
+    title="Need product information?"
+    primary-label="Send inquiry"
+    primary-to="/contact"
+  />
 </template>

@@ -35,7 +35,7 @@ const categorySchema = {
 
 const whatsappHref = computed(() => {
   const text = encodeURIComponent(
-    `Hello AJ Trade Link, I would like to enquire about ${category.name}.`
+    `Hello AJ Trade Link, I would like to inquire about ${category.name}.`
   );
   return `https://wa.me/${config.public.whatsappNumber}?text=${text}`;
 });
@@ -90,7 +90,7 @@ const breadcrumbItems = [
     title="Interested in products from this category?"
     primary-label="Contact Us"
     primary-to="/contact"
-    secondary-label="WhatsApp Enquiry"
+    secondary-label="WhatsApp inquiry"
     :secondary-href="whatsappHref"
   />
 </template>

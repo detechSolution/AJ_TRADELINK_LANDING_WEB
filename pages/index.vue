@@ -6,7 +6,7 @@ const config = useRuntimeConfig();
 
 const whatsappHref = computed(() => {
   const text = encodeURIComponent(
-    "Hello AJ Trade Link, I would like to enquire about your products."
+    "Hello AJ Trade Link, I would like to inquire about your products."
   );
   return `https://wa.me/${config.public.whatsappNumber}?text=${text}`;
 });
@@ -72,7 +72,7 @@ const websiteSchema = {
       <article class="highlight-card">
         <span class="icon-pill" aria-hidden="true">PF</span>
         <h2>Quality Portfolio</h2>
-        <p>Nutraceutical, Cosmeceutical, and Wellness products presented for professional enquiries.</p>
+        <p>Nutraceutical, Cosmeceutical, and Wellness products presented for professional inquiries.</p>
       </article>
       <article class="highlight-card">
         <span class="icon-pill" aria-hidden="true">PS</span>
@@ -100,11 +100,11 @@ const websiteSchema = {
         </p>
         <div class="about-prose">
           <p>
-            <b>AJ Trade Link</b> is an emerging healthcare and wellness marketing
-            company in Nepal dedicated to delivering quality Nutraceutical,
-            Cosmeceutical, and Wellness products. Guided by professionalism,
-            integrity, and industry expertise, we aim to bridge innovation and
-            wellness through trusted healthcare solutions.
+            <b>AJ Trade Link</b> is an emerging healthcare and wellness
+            marketing company in Nepal dedicated to delivering quality
+            Nutraceutical, Cosmeceutical, and Wellness products. Guided by
+            professionalism, integrity, and industry expertise, we aim to bridge
+            innovation and wellness through trusted healthcare solutions.
           </p>
           <p>
             With extensive pharmaceutical market experience and a passionate
@@ -112,7 +112,9 @@ const websiteSchema = {
             professionals, partners, and customers while contributing to
             healthier communities and sustainable growth.
           </p>
-          <a class="read-more" href="/about"><b>read more</b></a>
+          <NuxtLink class="button button-small read-more" to="/about"
+            >Read More</NuxtLink
+          >
         </div>
       </div>
     </div>
@@ -212,7 +214,7 @@ const websiteSchema = {
 
   <CTASection
     title="Looking for healthcare and wellness product information?"
-    text="Contact AJ Trade Link for product enquiries, partnership opportunities, and professional business communication."
+    text="Contact AJ Trade Link for product inquiries, partnership opportunities, and professional business communication."
     primary-label="Contact Us"
     primary-to="/contact"
     secondary-label="WhatsApp Us"
