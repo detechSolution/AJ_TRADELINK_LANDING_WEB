@@ -56,7 +56,7 @@ export const products: Product[] = [
     images: [...medicineImages['rejuliv-140']],
     form: 'Tablet',
     packSize: 'Alu-Alu packing, box of 10 x 1 x 10 tablets',
-    composition: 'Silymarin 140 mg (Milk Thistle Extract).',
+    composition: 'Silymarin, L- Ornithine & B- Complex Tablet',
     manufacturer: manufacturerNote,
     availability: 'Subject to confirmation',
     registrationStatus: 'To be updated if applicable',
