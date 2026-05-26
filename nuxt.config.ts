@@ -69,6 +69,15 @@ export default defineNuxtConfig({
     }
   },
   runtimeConfig: {
+    smtp: {
+      host: process.env.SMTP_HOST || '',
+      port: Number(process.env.SMTP_PORT || 587),
+      secure: process.env.SMTP_SECURE === 'true',
+      user: process.env.SMTP_USER || '',
+      pass: process.env.SMTP_PASS || '',
+      fromEmail: process.env.SMTP_FROM_EMAIL || '',
+      toEmail: process.env.SMTP_TO_EMAIL || ''
+    },
     public: {
       siteUrl: 'https://www.ajtradelink.com',
       companyName: 'AJ Trade Link',
@@ -76,7 +85,7 @@ export default defineNuxtConfig({
       contactEmail:  'ajtradelink2019@gmail.com',
       contactPhone:  '01-5927198, +977-9841477198',
       contactPhoneHref:  '+9779841477198',
-      companyAddress:  'Budhanilkantha-10, Kathmandu, Kapan, Nepal.'
+      companyAddress:  'Budhanilkantha-10, Kathmandu, Nepal'
     }
   },
   vite: {

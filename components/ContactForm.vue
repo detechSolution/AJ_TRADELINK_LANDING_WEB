@@ -7,9 +7,11 @@ const form = reactive({
 
 const submitted = ref(false);
 const errorMessage = ref("");
+const isSubmitting = ref(false);
 
-const submitForm = () => {
+const submitForm = async () => {
   errorMessage.value = "";
+  submitted.value = false;
 
   if (!form.fullName.trim() || !form.email.trim() || !form.message.trim()) {
     errorMessage.value =
@@ -17,12 +19,33 @@ const submitForm = () => {
     return;
   }
 
-  submitted.value = true;
-  Object.assign(form, {
-    fullName: "",
-    email: "",
-    message: "",
-  });
+  isSubmitting.value = true;
+
+  try {
+    await $fetch("/api/contact", {
+      method: "POST",
+      body: {
+        fullName: form.fullName,
+        email: form.email,
+        message: form.message,
+      },
+    });
+
+    submitted.value = true;
+    Object.assign(form, {
+      fullName: "",
+      email: "",
+      message: "",
+    });
+  } catch (error) {
+    const fetchError = error as { statusMessage?: string; data?: { statusMessage?: string } };
+    errorMessage.value =
+      fetchError.data?.statusMessage ||
+      fetchError.statusMessage ||
+      "Unable to send your message right now. Please try again later.";
+  } finally {
+    isSubmitting.value = false;
+  }
 };
 </script>
 
@@ -81,6 +104,8 @@ const submitForm = () => {
       />
     </label>
 
-    <button type="submit" class="button">Send Message</button>
+    <button type="submit" class="button" :disabled="isSubmitting">
+      {{ isSubmitting ? "Sending..." : "Send Message" }}
+    </button>
   </form>
 </template>
