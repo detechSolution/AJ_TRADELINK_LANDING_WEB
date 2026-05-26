@@ -13,13 +13,8 @@ const whatsappHref = computed(() => {
 const socialLinks = computed(() => [
   {
     label: "Facebook",
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/profile.php?id=61590027487894&rdid=b2hrBYRRkSOEp70S",
     icon: "facebook",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/",
-    icon: "instagram",
   },
   {
     label: "WhatsApp",
@@ -124,15 +119,6 @@ const socialLinks = computed(() => [
             >
               <path
                 d="M14 8.5h2.2V5.1c-.4-.1-1.7-.2-3.2-.2-3.1 0-5.2 1.9-5.2 5.4v3H4.5V17h3.3v7H12v-7h3.2l.5-3.7H12v-2.6c0-1.1.3-2.2 2-2.2Z"
-              />
-            </svg>
-            <svg
-              v-else-if="social.icon === 'instagram'"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                d="M7.7 2h8.6A5.7 5.7 0 0 1 22 7.7v8.6a5.7 5.7 0 0 1-5.7 5.7H7.7A5.7 5.7 0 0 1 2 16.3V7.7A5.7 5.7 0 0 1 7.7 2Zm0 2A3.7 3.7 0 0 0 4 7.7v8.6A3.7 3.7 0 0 0 7.7 20h8.6a3.7 3.7 0 0 0 3.7-3.7V7.7A3.7 3.7 0 0 0 16.3 4H7.7Zm8.8 2.1a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8ZM12 7.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"
               />
             </svg>
             <svg v-else viewBox="0 0 28 28" aria-hidden="true">

@@ -229,8 +229,7 @@ const productSchema = {
   <section v-if="hasExtendedProductDetails" class="section product-education-section">
     <div class="container">
       <div class="product-education-header">
-        <span>Product Details</span>
-        <h2>{{ product.name }} professional information</h2>
+        <h2 class="product-details">Product Details</h2>
       </div>
 
       <div v-if="hasOverview || product.benefits?.length" class="product-intro-panel">

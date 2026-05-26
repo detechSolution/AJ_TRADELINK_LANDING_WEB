@@ -95,7 +95,7 @@ watch(
           width="755"
           height="355"
         />
-        <span class="brand-tagline">Where Wellness Meets Excellence</span>
+        <span class="brand-tagline">“Where Wellness Meets Excellence”</span>
       </NuxtLink>
 
       <button

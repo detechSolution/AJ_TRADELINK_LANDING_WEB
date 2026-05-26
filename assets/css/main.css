@@ -2193,12 +2193,11 @@ button {
   margin-bottom: clamp(22px, 4vw, 34px);
 }
 
-.product-education-header span {
+.product-education-header .product-details {
   color: var(--color-brand-700);
-  font-size: 0.86rem;
   font-weight: 900;
   letter-spacing: 0;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .product-education-header h2 {
