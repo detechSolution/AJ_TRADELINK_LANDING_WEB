@@ -83,8 +83,8 @@ export default defineNuxtConfig({
       companyName: 'AJ Trade Link',
       whatsappNumber: '9779841477198',
       contactEmail:  'ajtradelink2019@gmail.com',
-      contactPhone:  '01-5927198, +977-9841477198',
-      contactPhoneHref:  '+9779841477198',
+      contactPhone:  '01-5927198, +977-9818126628',
+      contactPhoneHref:  '++977 9818126628',
       companyAddress:  'Budhanilkantha-10, Kathmandu, Nepal'
     }
   },
