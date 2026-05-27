@@ -35,7 +35,6 @@ const props = withDefaults(
 const heroImages = [
   { src: '/banner-img/banner-1.jpeg', alt: 'AJ Trade Link healthcare banner 1' },
   { src: '/banner-img/banner-2.jpg', alt: 'AJ Trade Link healthcare banner 3' },
-  { src: '/banner-img/banner-3.jpg', alt: 'AJ Trade Link healthcare banner 3' },
   { src: '/banner-img/banner-2.jpeg', alt: 'AJ Trade Link healthcare banner 2' },
 ]
 const swiperModules = [Autoplay, Navigation, Pagination]
