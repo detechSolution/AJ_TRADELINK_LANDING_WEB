@@ -1494,6 +1494,10 @@ button {
   text-align: justify;
 }
 
+.about-prose .primary{
+  color: var(--color-green-700);
+}
+
 .about-profile-feature {
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);

@@ -230,8 +230,8 @@ const strategies = [
           solutions.
         </p>
         <p>
-          With more than 14 years of experience in reputed pharmaceutical
-          companies, we understand the importance of quality, professionalism,
+          With more than 14 years of expertise in pharmaceutical
+          business, we understand the importance of quality, professionalism,
           and strong business relationships. Our journey is driven by
           dedication, ethical business practices, and a commitment to customer
           satisfaction.
@@ -242,6 +242,8 @@ const strategies = [
           look forward to creating a healthier and better future.
         </p>
         <p><strong>Thank you for your trust and support.</strong></p>
+        <p class="primary"><strong>Ajit Gurung</strong></p>
+        <p><strong>Founder</strong></p>
       </div>
     </div>
   </section>
