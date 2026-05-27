@@ -60,7 +60,6 @@ const productDetailSections = computed(() =>
   [
     { title: "Composition", text: compositionText.value, items: undefined },
     { title: "Indications", items: product.indications },
-    { title: "Common Side Effects", items: product.sideEffects },
     { title: "Precautions", items: product.precautions },
     { title: "How It Works", text: product.howItWorks, items: undefined },
     { title: "Dosage & Administration", text: product.dosage, items: undefined },
