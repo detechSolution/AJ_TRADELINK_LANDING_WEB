@@ -93,7 +93,7 @@ const websiteSchema = {
         />
       </figure>
       <div class="home-profile-copy">
-        <h2>Premium Corporate Introduction</h2>
+        <h2>Introduction</h2>
         <p class="home-profile-lead">
           <b>AJ Trade Link</b> bridges innovation and wellness through trusted
           healthcare solutions.
@@ -107,7 +107,7 @@ const websiteSchema = {
             innovation and wellness through trusted healthcare solutions.
           </p>
           <p>
-            With extensive pharmaceutical market experience and a passionate
+            With extensive pharmaceutical business expertise and a passionate
             team, we continue to build strong relationships with healthcare
             professionals, partners, and customers while contributing to
             healthier communities and sustainable growth.
@@ -149,9 +149,9 @@ const websiteSchema = {
         <article class="why-lead-card">
           <p class="eyebrow">Market Experience</p>
           <strong>14+</strong>
-          <h3>Years of pharmaceutical market experience</h3>
+          <h3>Years of pharmaceutical business expertise</h3>
           <p>
-            More than 14 years of pharmaceutical market experience informs our
+            More than 14 years of pharmaceutical business expertise informs our
             business decisions.
           </p>
         </article>

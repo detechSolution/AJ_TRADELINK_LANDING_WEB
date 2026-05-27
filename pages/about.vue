@@ -34,7 +34,7 @@ const statements = [
 
 const profilePoints = [
   "Marketing and distribution of Nutraceutical, Cosmeceutical, and Wellness products across Nepal.",
-  "Industry knowledge supported by more than 14 years of pharmaceutical market experience.",
+  "Industry knowledge supported by more than 14 years of pharmaceutical business expertise.",
   "Trusted relationships with healthcare professionals, business partners, and consumers.",
   "Focused service, practical execution, and long-term stakeholder value.",
 ];
@@ -147,16 +147,15 @@ const strategies = [
               fill="none"
               focusable="false"
             >
-              <path d="M3 12s3.4-5.5 9-5.5 9 5.5 9 5.5-3.4 5.5-9 5.5S3 12 3 12Z" />
+              <path
+                d="M3 12s3.4-5.5 9-5.5 9 5.5 9 5.5-3.4 5.5-9 5.5S3 12 3 12Z"
+              />
               <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
             </svg>
-            <svg
-              v-else
-              viewBox="0 0 24 24"
-              fill="none"
-              focusable="false"
-            >
-              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+            <svg v-else viewBox="0 0 24 24" fill="none" focusable="false">
+              <path
+                d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"
+              />
               <path d="M9.5 11.5h5" />
             </svg>
           </span>
@@ -230,11 +229,10 @@ const strategies = [
           solutions.
         </p>
         <p>
-          With more than 14 years of expertise in pharmaceutical
-          business, we understand the importance of quality, professionalism,
-          and strong business relationships. Our journey is driven by
-          dedication, ethical business practices, and a commitment to customer
-          satisfaction.
+          With more than 14 years of expertise in pharmaceutical business, we
+          understand the importance of quality, professionalism, and strong
+          business relationships. Our journey is driven by dedication, ethical
+          business practices, and a commitment to customer satisfaction.
         </p>
         <p>
           Sustainable growth comes through trust, innovation, and continuous
@@ -242,8 +240,10 @@ const strategies = [
           look forward to creating a healthier and better future.
         </p>
         <p><strong>Thank you for your trust and support.</strong></p>
-        <p class="primary"><strong>Ajit Gurung</strong></p>
-        <p><strong>Founder</strong></p>
+        <div>
+          <p class="primary"><strong>Ajit Gurung</strong></p>
+          <p><strong>Founder</strong></p>
+        </div>
       </div>
     </div>
   </section>
