@@ -55,7 +55,6 @@ const hasAvailability = computed(() => hasUsableValue(product.availability));
 const overviewText = computed(() => cleanDisplayValue(product.overview));
 const hasOverview = computed(() => hasUsableValue(overviewText.value));
 const compositionText = computed(() => cleanDisplayValue(product.composition));
-const hasComposition = computed(() => hasUsableValue(compositionText.value));
 const productDetailSections = computed(() =>
   [
     { title: "Composition", text: compositionText.value, items: undefined },
@@ -95,13 +94,6 @@ const updateZoomPosition = (event: MouseEvent) => {
 const stopZooming = () => {
   isZooming.value = false;
 };
-
-const whatsappHref = computed(() => {
-  const text = encodeURIComponent(
-    `Hello AJ Trade Link, I would like to inquire about ${product.name}.`
-  );
-  return `https://wa.me/${config.public.whatsappNumber}?text=${text}`;
-});
 
 const breadcrumbItems = [
   { label: "Home", to: "/" },

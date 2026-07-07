@@ -23,10 +23,9 @@ export interface Product {
   howItWorks?: string
   seoTitle: string
   seoDescription: string
+  price: string
 }
 
-const approvedImagePlaceholder = '/images/placeholders/product-placeholder.svg'
-const approvedDetailsNote = 'Final product details and photography will be updated after receiving approved content from the client.'
 const manufacturerNote = 'To be confirmed from approved product documents'
 
 const medicineImages = {
@@ -82,7 +81,8 @@ export const products: Product[] = [
     howItWorks:
       'REJULIV-140 helps the liver stay healthy by fighting harmful substances, strengthening natural liver defenses, keeping liver cells stable, and supporting the liver healing process.',
     seoTitle: 'REJULIV-140 Tablet | AJ Trade Link',
-    seoDescription: 'REJULIV-140 tablet product information from AJ Trade Link for professional inquiries.'
+    seoDescription: 'REJULIV-140 tablet product information from AJ Trade Link for professional inquiries.',
+    price: "NPR 37.60 / Tab"
   },
   {
     id: 'hisberry-d',
@@ -119,7 +119,8 @@ export const products: Product[] = [
     howItWorks:
       'HISBERRY-D works mainly through an anti-adhesion mechanism, helping prevent bacteria from attaching to the urinary tract and supporting their natural removal through urine.',
     seoTitle: 'HISBERRY-D Tablet | AJ Trade Link',
-    seoDescription: 'HISBERRY-D tablet product information from AJ Trade Link for professional inquiries.'
+    seoDescription: 'HISBERRY-D tablet product information from AJ Trade Link for professional inquiries.',
+    price: "NPR 28 / Tab"
   },
   {
     id: 'veratrol',
@@ -165,7 +166,8 @@ export const products: Product[] = [
     howItWorks:
       'VERATROL supports antioxidant defense, cellular energy, glucose metabolism, and cardiovascular, neurological, and immune function by helping reduce oxidative stress.',
     seoTitle: 'VERATROL Softgel Capsule | AJ Trade Link',
-    seoDescription: 'VERATROL softgel capsule product information from AJ Trade Link for professional inquiries.'
+    seoDescription: 'VERATROL softgel capsule product information from AJ Trade Link for professional inquiries.',
+    price: "NPR 31.84 / Capsule"
   },
   {
     id: 'super-mv',
@@ -203,7 +205,8 @@ export const products: Product[] = [
     howItWorks:
       'SUPER MV replenishes essential micronutrients, supports energy metabolism, improves immune and antioxidant defense, and supports normal physiological and cellular function.',
     seoTitle: 'SUPER MV Tablet | AJ Trade Link',
-    seoDescription: 'SUPER MV tablet product information from AJ Trade Link for professional inquiries.'
+    seoDescription: 'SUPER MV tablet product information from AJ Trade Link for professional inquiries.',
+    price: "NPR 24 / Tab"
   },
   {
     id: 'boostup-c',
@@ -249,7 +252,8 @@ export const products: Product[] = [
     howItWorks:
       'BOOSTUP-C helps improve nutritional deficiency, strengthen immunity, support recovery from illness, reduce weakness and fatigue, and promote general wellness. As a chewable tablet, it is easy to take and absorb.',
     seoTitle: 'BOOSTUP-C Tablet | AJ Trade Link',
-    seoDescription: 'BOOSTUP-C tablet product information from AJ Trade Link for professional inquiries.'
+    seoDescription: 'BOOSTUP-C tablet product information from AJ Trade Link for professional inquiries.',
+    price: "NPR 22.66 / Tab"
   },
   {
     id: 'max-plate',
@@ -288,7 +292,8 @@ export const products: Product[] = [
     howItWorks:
       'Carica Papaya leaf extract helps stimulate bone marrow activity and megakaryocytes to enhance platelet production. Its natural antioxidants and flavonoids help protect platelets from damage and support immune function, thereby assisting recovery in dengue and other thrombocytopenic conditions.',
     seoTitle: 'MAX PLATE Tablet | AJ Trade Link',
-    seoDescription: 'MAX PLATE tablet product information from AJ Trade Link for professional inquiries.'
+    seoDescription: 'MAX PLATE tablet product information from AJ Trade Link for professional inquiries.',
+    price: "NPR 39.46 / Tab"
   },
   {
     id: 'digiflora',
@@ -329,7 +334,8 @@ export const products: Product[] = [
     howItWorks:
       'Digiflora supplies beneficial probiotic bacteria to the intestine and supports their growth with prebiotics. This helps restore gut bacteria balance, suppress harmful microorganisms, improve digestion, enhance nutrient absorption, and support bowel function and gut immunity.',
     seoTitle: 'Digiflora Pre and Probiotic Capsule | AJ Trade Link',
-    seoDescription: 'Digiflora pre and probiotic capsule product information from AJ Trade Link for professional inquiries.'
+    seoDescription: 'Digiflora pre and probiotic capsule product information from AJ Trade Link for professional inquiries.',
+    price: "NPR 24 / Tab"
   },
   {
     id: 'rg-grow',
@@ -393,7 +399,8 @@ export const products: Product[] = [
     howItWorks:
       'RG-GROW Sachet works by improving blood circulation, supplying essential nutrients, and protecting cells from oxidative stress during pregnancy and nutritional deficiency states. L-Arginine converts into nitric oxide, which relaxes and widens blood vessels and improves uterine and placental blood flow for better oxygen and nutrient supply to the fetus. DHA becomes part of fetal brain and retinal cell membranes, supporting brain, nerve, and eye development. Proanthocyanidin from grape seed extract acts as an antioxidant that protects blood vessels and placental cells from oxidative damage and improves vascular function. Vitamin B6 supports protein metabolism, nerve function, and red blood cell formation, helping reduce weakness and fatigue. Folic Acid supports DNA synthesis and cell division, fetal growth, and neural tube development. Overall, RG-GROW helps enhance placental circulation, fetal nourishment, antioxidant protection, and maternal nutritional support.',
     seoTitle: 'RG-GROW Sachet | AJ Trade Link',
-    seoDescription: 'RG-GROW sachet with L-Arginine, DHA, grape seed extract, Vitamin B6, and Folic Acid for pregnancy nutrition support from AJ Trade Link.'
+    seoDescription: 'RG-GROW sachet with L-Arginine, DHA, grape seed extract, Vitamin B6, and Folic Acid for pregnancy nutrition support from AJ Trade Link.',
+    price: "NPR 83.20 / Sachet"
   },
   {
     id: 'pregnafert',
@@ -452,7 +459,8 @@ export const products: Product[] = [
     howItWorks:
       'Pregnafert works through combined antioxidant, vasodilatory, and nutritional mechanisms to support fertility, placental function, and healthy fetal development. N-Acetylcysteine (NAC) replenishes glutathione and reduces oxidative stress, protecting reproductive and placental cells. Myo-Inositol improves insulin signaling and ovarian function, supporting ovulation and reproductive health. L-Arginine increases nitric oxide synthesis, causing vasodilation and improving uteroplacental blood circulation. L-Methylfolate supports DNA synthesis, cell division, and fetal neural development. Vitamin E acts as an antioxidant protecting cell membranes from oxidative damage. Vitamin D, Calcium, and prenatal vitamins and minerals support maternal metabolism, immunity, bone health, and overall pregnancy wellness. Overall, Pregnafert supports fertility, implantation, placental circulation, antioxidant defense, and fetal development.',
     seoTitle: 'Pregnafert Tablet | AJ Trade Link',
-    seoDescription: 'Pregnafert tablet with NAC, Myo-Inositol, L-Methylfolate, L-Arginine, vitamins, and minerals for fertility and prenatal nutrition support from AJ Trade Link.'
+    seoDescription: 'Pregnafert tablet with NAC, Myo-Inositol, L-Methylfolate, L-Arginine, vitamins, and minerals for fertility and prenatal nutrition support from AJ Trade Link.',
+    price: "NPR 40 / Tab"
   },
   {
     id: 'spermogain',
@@ -511,7 +519,8 @@ export const products: Product[] = [
     howItWorks:
       'Spermogain Capsule works by improving sperm production, movement, and overall sperm health. Coenzyme Q10 and L-Carnitine provide energy to sperm cells, helping improve sperm activity and motility. Lycopene, Astaxanthin, Vitamin E, and Selenium act as antioxidants that protect sperm cells and DNA from oxidative stress and cellular damage. Zinc, Folic Acid, Vitamin B12, and Vitamin B6 support healthy sperm formation, DNA synthesis, and reproductive cell development. Vitamin D3 supports male hormone balance, especially testosterone production, which is essential for spermatogenesis. L-Arginine improves blood flow to reproductive organs, supporting sperm development and reproductive function. Overall, Spermogain helps improve sperm count, sperm movement, sperm quality, and male fertility potential.',
     seoTitle: 'Spermogain Capsule | AJ Trade Link',
-    seoDescription: 'Spermogain capsule with CoQ10, L-Carnitine, antioxidants, vitamins, and minerals for male fertility and sperm health support from AJ Trade Link.'
+    seoDescription: 'Spermogain capsule with CoQ10, L-Carnitine, antioxidants, vitamins, and minerals for male fertility and sperm health support from AJ Trade Link.',
+    price: "NPR 58.40 / Capsule"
   },
   {
     id: 'emfoli-dha',
@@ -567,7 +576,8 @@ export const products: Product[] = [
     howItWorks:
       'Emfoli DHA works by supplying essential nutrients needed for healthy pregnancy and fetal development. L-Methylfolate is the active form of folate and supports proper formation of the baby\'s brain and spinal cord by helping cell growth and DNA synthesis. Vitamin B12 and Vitamin B6 help healthy blood cell formation and support normal nerve and brain development in both mother and baby. DHA becomes part of the baby\'s brain and eye tissues, supporting proper brain growth and vision development. Overall, Emfoli DHA supports healthy fetal development, especially brain, spine, and eye formation, while improving maternal nutritional status.',
     seoTitle: 'Emfoli DHA Softgel Capsule | AJ Trade Link',
-    seoDescription: 'Emfoli DHA softgel capsule with L-Methylfolate, DHA, Vitamin B12, and Vitamin B6 for prenatal nutrition and fetal neural development support from AJ Trade Link.'
+    seoDescription: 'Emfoli DHA softgel capsule with L-Methylfolate, DHA, Vitamin B12, and Vitamin B6 for prenatal nutrition and fetal neural development support from AJ Trade Link.',
+    price: "NPR 29 / Capsule"
   }
 ]
 

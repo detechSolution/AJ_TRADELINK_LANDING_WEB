@@ -19,6 +19,7 @@ const productInfoRows = computed(() =>
     { label: 'Category', value: props.categoryName },
     { label: 'Form', value: props.product.form },
     { label: 'Pack Size', value: props.product.packSize },
+    { label: 'MRP', value: props.product.price },
     { label: 'Manufacturer', value: props.product.manufacturer },
     { label: 'Availability', value: props.product.availability },
     { label: 'Registration Status', value: props.product.registrationStatus }
