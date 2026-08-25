@@ -48,6 +48,12 @@ export default defineNuxtConfig({
         'Cache-Control': 'public, max-age=31536000, immutable'
       }
     },
+    '/2082-08-25/**': {
+      headers: {
+        ...securityHeaders,
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      }
+    },
     '/**': {
       headers: securityHeaders
     }
