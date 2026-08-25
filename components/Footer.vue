@@ -42,6 +42,7 @@ const socialLinks = computed(() => [
           <li><NuxtLink to="/about">About Us</NuxtLink></li>
           <li><NuxtLink to="/portfolio">Portfolio</NuxtLink></li>
           <li><NuxtLink to="/products">Our Products</NuxtLink></li>
+          <li><NuxtLink to="/event-recognition">Event & Recognition</NuxtLink></li>
           <li><NuxtLink to="/contact">Contact Us</NuxtLink></li>
           <li><NuxtLink to="/privacy-policy">Privacy Policy</NuxtLink></li>
           <li><NuxtLink to="/disclaimer">Product Disclaimer</NuxtLink></li>
