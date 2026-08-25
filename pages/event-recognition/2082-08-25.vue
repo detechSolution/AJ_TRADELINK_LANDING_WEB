@@ -172,14 +172,11 @@ const pageSchema = {
           class="event-page-gallery-item event-page-gallery-item-masonry"
           @click="openMedia(item)"
         >
-          <NuxtImg
+          <img
             v-if="item.type === 'image'"
             :src="item.src"
             :alt="item.alt"
             loading="lazy"
-            decoding="async"
-            format="webp"
-            sizes="sm:50vw md:33vw lg:25vw"
           />
           <div v-else class="event-page-video-tile">
             <video :src="item.src" muted playsinline preload="metadata" />
@@ -226,13 +223,11 @@ const pageSchema = {
       </button>
 
       <div class="event-media-overlay-panel">
-        <NuxtImg
+        <img
           v-if="activeMedia.type === 'image'"
           :src="activeMedia.src"
           :alt="activeMedia.alt"
           class="event-media-overlay-image"
-          format="webp"
-          sizes="100vw"
         />
         <video
           v-else
