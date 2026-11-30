@@ -17,6 +17,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxt/image'],
   css: ['~/assets/css/main.css'],
+  // Dev and preview still apply these. Production is static Cloudflare Pages,
+  // which reads public/_headers. Keep that file in sync with this list.
   routeRules: {
     '/_ipx/**': {
       headers: {
@@ -75,15 +77,6 @@ export default defineNuxtConfig({
     }
   },
   runtimeConfig: {
-    smtp: {
-      host: process.env.SMTP_HOST || '',
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: process.env.SMTP_SECURE === 'true',
-      user: process.env.SMTP_USER || '',
-      pass: process.env.SMTP_PASS || '',
-      fromEmail: process.env.SMTP_FROM_EMAIL || '',
-      toEmail: process.env.SMTP_TO_EMAIL || ''
-    },
     public: {
       siteUrl: 'https://www.ajtradelink.com',
       companyName: 'AJ Trade Link',
@@ -102,7 +95,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/sitemap.xml', '/robots.txt']
+      routes: ['/', '/sitemap.xml', '/robots.txt']
     }
   },
   image: {

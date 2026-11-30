@@ -1,51 +1,49 @@
 <script setup lang="ts">
+const config = useRuntimeConfig();
+
 const form = reactive({
   fullName: "",
   email: "",
   message: "",
 });
 
-const submitted = ref(false);
+const opened = ref(false);
 const errorMessage = ref("");
-const isSubmitting = ref(false);
 
-const submitForm = async () => {
+const isValidEmail = (email: string) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+const submitForm = () => {
   errorMessage.value = "";
-  submitted.value = false;
+  opened.value = false;
 
-  if (!form.fullName.trim() || !form.email.trim() || !form.message.trim()) {
+  const fullName = form.fullName.trim();
+  const email = form.email.trim();
+  const message = form.message.trim();
+
+  if (!fullName || !email || !message) {
     errorMessage.value =
       "Please provide your name, email address, and message.";
     return;
   }
 
-  isSubmitting.value = true;
-
-  try {
-    await $fetch("/api/contact", {
-      method: "POST",
-      body: {
-        fullName: form.fullName,
-        email: form.email,
-        message: form.message,
-      },
-    });
-
-    submitted.value = true;
-    Object.assign(form, {
-      fullName: "",
-      email: "",
-      message: "",
-    });
-  } catch (error) {
-    const fetchError = error as { statusMessage?: string; data?: { statusMessage?: string } };
-    errorMessage.value =
-      fetchError.data?.statusMessage ||
-      fetchError.statusMessage ||
-      "Unable to send your message right now. Please try again later.";
-  } finally {
-    isSubmitting.value = false;
+  if (!isValidEmail(email)) {
+    errorMessage.value = "Please provide a valid email address.";
+    return;
   }
+
+  const subject = `Website inquiry from ${fullName}`;
+  const body = [
+    `Name: ${fullName}`,
+    `Email: ${email}`,
+    "",
+    "Message:",
+    message,
+  ].join("\n");
+
+  const href = `mailto:${config.public.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = href;
+  opened.value = true;
 };
 </script>
 
@@ -57,12 +55,12 @@ const submitForm = async () => {
   >
     <h2>Get in Touch</h2>
     <p class="contact-form-intro">
-      Send a product inquiry or business message. Our team will review it and
-      respond through email.
+      Send a product inquiry or business message. This opens your email app
+      with the message ready to send to AJ Trade Link.
     </p>
-    <div v-if="submitted" class="form-success" role="status">
-      Thank you for contacting <b>AJ Trade Link.</b> Our team will get back to
-      you soon.
+    <div v-if="opened" class="form-success" role="status">
+      Your email app should open with this message. Press Send there to deliver
+      it to <b>AJ Trade Link.</b>
     </div>
     <div v-if="errorMessage" class="form-error" role="alert">
       {{ errorMessage }}
@@ -104,8 +102,6 @@ const submitForm = async () => {
       />
     </label>
 
-    <button type="submit" class="button" :disabled="isSubmitting">
-      {{ isSubmitting ? "Sending..." : "Send Message" }}
-    </button>
+    <button type="submit" class="button">Send Message</button>
   </form>
 </template>

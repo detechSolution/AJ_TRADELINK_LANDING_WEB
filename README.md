@@ -18,15 +18,7 @@ npm run build
 
 ## Update Company Details
 
-Copy `.env.example` to `.env` and update:
-
-```bash
-NUXT_PUBLIC_SITE_URL=https://www.ajtradelink.com
-NUXT_PUBLIC_WHATSAPP_NUMBER=9779800000000
-NUXT_PUBLIC_CONTACT_EMAIL=info@ajtradelink.com
-NUXT_PUBLIC_CONTACT_PHONE=+977 9800000000
-NUXT_PUBLIC_COMPANY_ADDRESS=Kathmandu, Nepal
-```
+Company name, contact email, phone, WhatsApp number, address, and site URL live in `runtimeConfig.public` in `nuxt.config.ts`. The contact form opens a prefilled email to `contactEmail`.
 
 ## Update Portfolio Data
 

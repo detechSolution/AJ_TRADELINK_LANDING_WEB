@@ -1,0 +1,67 @@
+name: Deploy to Cloudflare Pages - Production
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**/*.md"
+      - .gitignore
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (
+        github.event_name == 'push'
+        && (
+          (github.event.head_commit != null && contains(github.event.head_commit.message, '[prod-build]'))
+          || (
+            github.event.head_commit == null
+            && github.event.commits != null
+            && contains(join(github.event.commits.*.message, '\n'), '[prod-build]')
+          )
+        )
+      )
+
+    steps:
+      - name: Block non-main branch (manual trigger)
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "This workflow can only be run on the main branch."
+          exit 1
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate static site
+        run: npm run generate
+
+      - name: Check static output
+        run: |
+          test -f .output/public/index.html
+          test -f .output/public/_headers
+          test -f .output/public/sitemap.xml
+          test -f .output/public/robots.txt
+          test ! -e .output/public/_worker.js
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_PROJECT: aj-tradelink
+          PAGES_BRANCH: main
+        run: bash .github/scripts/deploy-pages.sh .output/public
