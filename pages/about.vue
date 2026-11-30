@@ -247,12 +247,4 @@ const strategies = [
       </div>
     </div>
   </section>
-
-  <!-- <CTASection
-    title="Work with AJ Trade Link"
-    primary-label="View Portfolio"
-    primary-to="/portfolio"
-    secondary-label="Contact Us"
-    secondary-to="/contact"
-  /> -->
 </template>

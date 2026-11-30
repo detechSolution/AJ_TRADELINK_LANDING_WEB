@@ -19,6 +19,30 @@ fi
 
 cd "$ROOT"
 
-npx --yes wrangler@4 pages deploy "$OUTPUT_DIR" \
-  --project-name="$PAGES_PROJECT" \
-  --branch="${PAGES_BRANCH:-main}"
+BRANCH="${PAGES_BRANCH:-main}"
+
+deploy() {
+  npx --yes wrangler@4 pages deploy "$OUTPUT_DIR" \
+    --project-name="$PAGES_PROJECT" \
+    --branch="$BRANCH"
+}
+
+set +e
+output="$(deploy 2>&1)"
+status=$?
+set -e
+printf '%s\n' "$output"
+
+if [[ "$status" -eq 0 ]]; then
+  exit 0
+fi
+
+if printf '%s\n' "$output" | grep -q 'does not exist'; then
+  echo "Pages project ${PAGES_PROJECT} is missing. Creating it on production branch ${BRANCH}."
+  npx --yes wrangler@4 pages project create "$PAGES_PROJECT" \
+    --production-branch "$BRANCH"
+  deploy
+  exit 0
+fi
+
+exit "$status"

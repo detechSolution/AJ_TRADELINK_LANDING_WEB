@@ -751,12 +751,7 @@ button {
 }
 
 .highlight-card,
-.service-card,
-.statement-card,
 .contact-card,
-.content-card,
-.note-box,
-.text-panel,
 .contact-aside {
   background: var(--color-white);
   border: 1px solid var(--color-green-100);
@@ -776,8 +771,7 @@ button {
   letter-spacing: 0;
 }
 
-.icon-pill,
-.value-grid span {
+.icon-pill {
   display: inline-grid;
   width: 44px;
   height: 44px;
@@ -797,25 +791,10 @@ button {
   align-items: start;
 }
 
-.text-panel {
-  display: grid;
-  gap: 24px;
-  padding: clamp(24px, 3.5vw, 32px);
-}
-
 .card-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-}
-
-.category-feature-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.portfolio-preview-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .section-actions {
@@ -900,47 +879,6 @@ button {
 
 .read-more:hover {
   text-decoration: none;
-}
-.category-feature-grid .category-card {
-  display: grid;
-  min-height: 250px;
-  border-color: var(--color-green-100);
-  background: var(--color-white);
-}
-
-.category-feature-grid .category-card .card-body {
-  align-content: center;
-  padding: clamp(26px, 4vw, 38px);
-}
-
-.category-feature-grid .category-card h3 {
-  font-size: clamp(1.55rem, 2.2vw, 2.15rem);
-  letter-spacing: 0;
-}
-
-.category-feature-grid .category-card p:not(.meta-text) {
-  max-width: 420px;
-  font-size: 1.02rem;
-}
-
-.category-feature-grid .text-link {
-  width: fit-content;
-  padding: 0;
-  color: var(--color-green-700);
-  background: transparent;
-  border-radius: 0;
-}
-
-.category-feature-grid .text-link:hover {
-  color: var(--color-green-900);
-  background: transparent;
-}
-
-.category-card-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 6px;
 }
 
 .portfolio-segment-grid {
@@ -1131,8 +1069,7 @@ button {
   border-radius: var(--radius-md);
 }
 
-.point-list h3,
-.service-card h3 {
+.point-list h3 {
   margin-bottom: 8px;
   font-weight: 800;
 }
@@ -1291,52 +1228,6 @@ button {
 
 .content-narrow p + p {
   margin-top: 18px;
-}
-
-.two-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.statement-card {
-  padding: clamp(24px, 4vw, 34px);
-}
-
-.statement-card p {
-  margin-top: 14px;
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.service-card {
-  padding: 20px;
-}
-
-.value-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.value-grid article {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  padding: 20px 16px;
-  text-align: center;
-  background: var(--color-white);
-  border: 1px solid var(--color-green-100);
-  border-radius: var(--radius-md);
-}
-
-.value-grid h3 {
-  font-size: 1rem;
-  font-weight: 800;
 }
 
 .about-hero {
@@ -1948,14 +1839,6 @@ button {
   object-position: center;
 }
 
-.note-box {
-  padding: clamp(26px, 4vw, 36px);
-}
-
-.note-box p {
-  margin-top: 12px;
-}
-
 .breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
@@ -2355,10 +2238,6 @@ button {
   background: transparent;
 }
 
-.content-card {
-  padding: clamp(22px, 3.5vw, 32px);
-}
-
 .product-detail-panel {
   padding: 0 0 22px;
   background: transparent;
@@ -2377,11 +2256,6 @@ button {
   grid-row: span 5;
   padding-bottom: 0;
   border-bottom: 0;
-}
-
-.content-card h2 {
-  margin-bottom: 16px;
-  font-size: clamp(1.5rem, 2vw, 2rem);
 }
 
 .product-detail-panel h2 {
@@ -2614,17 +2488,6 @@ textarea:focus {
 
 .contact-info-box:first-child {
   background: var(--color-white);
-}
-
-.map-placeholder {
-  display: grid;
-  min-height: 330px;
-  place-items: center;
-  color: var(--color-grey-600);
-  background: var(--color-grey-50);
-  border: 1px dashed var(--color-grey-300);
-  border-radius: var(--radius-lg);
-  font-weight: 800;
 }
 
 .legal-content {
@@ -3449,18 +3312,8 @@ textarea:focus {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .service-grid,
-  .value-grid,
   .contact-card-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .category-feature-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .portfolio-preview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .portfolio-segment-grid {
@@ -4120,7 +3973,6 @@ textarea:focus {
   .highlight-grid,
   .card-grid,
   .products-grid,
-  .portfolio-preview-grid,
   .portfolio-segment-grid,
   .about-statement-card-grid,
   .about-strategy-grid,
@@ -4128,9 +3980,6 @@ textarea:focus {
   .about-definition-panel ul,
   .point-list,
   .partner-grid,
-  .two-card-grid,
-  .service-grid,
-  .value-grid,
   .contact-card-grid,
   .form-grid {
     grid-template-columns: 1fr;
@@ -4138,7 +3987,6 @@ textarea:focus {
 
   .card-body,
   .highlight-card,
-  .service-card,
   .contact-card {
     padding: 20px;
   }

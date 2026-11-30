@@ -81,15 +81,10 @@ export default defineNuxtConfig({
       siteUrl: 'https://www.ajtradelink.com',
       companyName: 'AJ Trade Link',
       whatsappNumber: '9779818126628',
-      contactEmail:  'ajtradelink2019@gmail.com',
-      contactPhone:  '01-5927198, +977-9818126628',
-      contactPhoneHref:  '++977 9818126628',
-      companyAddress:  'Budhanilkantha-10, Kathmandu, Nepal'
-    }
-  },
-  vite: {
-    server: {
-      allowedHosts: ['cdd4-2404-7c00-41-5e0d-785b-10a7-6c8e-e723.ngrok-free.app']
+      contactEmail: 'ajtradelink2019@gmail.com',
+      contactPhone: '01-5927198, +977-9818126628',
+      contactPhoneHref: '+9779818126628',
+      companyAddress: 'Budhanilkantha-10, Kathmandu, Nepal'
     }
   },
   nitro: {
