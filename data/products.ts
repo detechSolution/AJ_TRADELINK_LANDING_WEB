@@ -44,6 +44,89 @@ const medicineImages = {
 
 export const products: Product[] = [
   {
+    id: 'mq10-plus',
+    name: 'MQ10 Plus',
+    slug: 'mq10-plus',
+    categorySlug: 'medicine',
+    shortDescription: 'CoQ10, L-Carnitine, and antioxidant micronutrient capsules for cellular energy and male reproductive health support.',
+    overview: 'MQ10 Plus is a multinutrient antioxidant formulation designed to support mitochondrial energy production, cellular protection, and male reproductive health. It may also be used as nutritional support for cardiovascular and musculoskeletal health; benefits vary by individual and clinical evidence for the complete formulation is limited.',
+    image: '/medicine/mq10-plus.jpg',
+    images: ['/medicine/mq10-plus.jpg'],
+    form: 'Capsule',
+    packSize: 'Box of 3 x 10 capsules',
+    composition: 'Co-Enzyme Q10 100 mg, L-Carnitine 500 mg, Lycopene 2.5 mg, Vitamin E 10 mg, Natural Wheat Germ Oil, Vitamin D3 400 I.U. (10 mcg), Zinc Sulphate 7 mg, Folic Acid 267 mcg, L-Arginine 10 mg, Astaxanthin 8 mg, Sodium Selenate 60 mcg, Vitamin B12 1 mcg, and Vitamin B6 2 mg.',
+    manufacturer: manufacturerNote,
+    availability: 'Subject to confirmation',
+    registrationStatus: 'To be updated if applicable',
+    benefits: [
+      'Supports sperm motility, concentration, and male-factor fertility management.',
+      'Provides antioxidant support and nutrients involved in cellular energy metabolism.',
+      'Supports mitochondrial energy production; potential cardiovascular benefits are condition-specific and evidence varies.',
+      'Supports muscle energy metabolism and antioxidant defense as part of nutritional care.',
+      'May support muscle strength and recovery during sarcopenia, post-fracture recovery, and rehabilitation.'
+    ],
+    indications: [
+      'Nutritional adjunct for male-factor infertility associated with reduced sperm motility or suboptimal semen parameters.',
+      'Oligoasthenozoospermia as adjunctive nutritional support.',
+      'Cardiovascular risk or heart disease only as part of clinician-directed care; evidence varies.',
+      'Chronic fatigue and low energy.',
+      'Osteoarthritis, osteoporosis, and post-surgical recovery as nutritional support.',
+      'Sarcopenia and age-related muscle loss.',
+      'Nutritional support for active lifestyles and sports.'
+    ],
+    sideEffects: ['Mild gastrointestinal discomfort', 'Nausea', 'Diarrhea'],
+    precautions: [
+      'Avoid use if allergic to any ingredient.',
+      'Pregnant or lactating individuals should use only under medical advice; this product is primarily intended for adult nutritional support.',
+      'Consult a physician before use with anticoagulants such as warfarin, antihypertensives, or other regular medications.'
+    ],
+    dosage: 'Usually 1 capsule daily after meals or as directed by a dietician or physician.',
+    howItWorks: 'Coenzyme Q10 supports electron transport in the mitochondrial respiratory chain and ATP production. L-Carnitine transports long-chain fatty acids into mitochondria for beta-oxidation. Lycopene, astaxanthin, and Vitamin E provide antioxidant support. Zinc and selenium contribute to normal reproductive function and antioxidant enzyme activity; folic acid and Vitamins B6 and B12 support DNA synthesis and homocysteine metabolism. Together these nutrients may support sperm motility, cellular energy metabolism, and reproductive health. Individual response varies, and benefits of the complete formulation are not guaranteed.',
+    seoTitle: 'MQ10 Plus Capsules | AJ Trade Link',
+    seoDescription: 'MQ10 Plus CoQ10 and L-Carnitine antioxidant capsule product information from AJ Trade Link.',
+    price: 'NPR 55 / Capsule'
+  },
+  {
+    id: 'd-surge-2k',
+    name: 'D-Surge 2K',
+    slug: 'd-surge-2k',
+    categorySlug: 'medicine',
+    shortDescription: 'Vitamin D3 2000 IU softgel capsules for vitamin D and bone health support.',
+    overview: 'D-Surge 2K provides Vitamin D3 (cholecalciferol) 2000 IU, equivalent to 50 micrograms, for prevention and correction of inadequate Vitamin D levels and support for bone, muscle, and immune function.',
+    image: '/medicine/d-surge-2k.jpg',
+    images: ['/medicine/d-surge-2k.jpg'],
+    form: 'Softgel Capsule',
+    packSize: 'Box of 10 x 1 x 10 softgel capsules',
+    composition: 'Vitamin D3 (Cholecalciferol) 2000 IU (50 mcg).',
+    manufacturer: manufacturerNote,
+    availability: 'Subject to confirmation',
+    registrationStatus: 'To be updated if applicable',
+    benefits: [
+      'Enhances calcium and phosphorus absorption.',
+      'Supports bone density and skeletal strength.',
+      'Helps maintain normal muscle strength and function.',
+      'Supports immune system health.',
+      'Helps correct inadequate Vitamin D levels.'
+    ],
+    indications: [
+      'Vitamin D insufficiency in adults and prevention of deficiency.',
+      'Supportive therapy in osteoporosis and osteopenia.',
+      'Increased fracture risk associated with poor bone health.',
+      'Increased risk of Vitamin D deficiency due to inadequate sunlight or dietary intake.'
+    ],
+    precautions: [
+      'Avoid use in patients with hypercalcemia.',
+      'Use cautiously in patients with renal impairment or hyperparathyroidism.',
+      'Avoid excessive intake of additional Vitamin D supplements.',
+      'Pregnant and lactating women should use under medical supervision.'
+    ],
+    dosage: 'One capsule orally once daily with food or shortly after a meal, or as directed by a healthcare professional or dietician.',
+    howItWorks: 'Cholecalciferol (Vitamin D3) is converted in the liver to 25-hydroxyvitamin D and then activated in the kidneys to calcitriol. Calcitriol binds to Vitamin D receptors and supports intestinal absorption of calcium and phosphorus, renal calcium reabsorption, bone mineralization, and calcium homeostasis. It helps maintain healthy bones, teeth, and normal muscle function.',
+    seoTitle: 'D-Surge 2K Vitamin D3 Softgel Capsules | AJ Trade Link',
+    seoDescription: 'D-Surge 2K Vitamin D3 2000 IU softgel capsule product information from AJ Trade Link.',
+    price: 'NPR 28.80 / Capsule'
+  },
+  {
     id: 'rejuliv-140',
     name: 'REJULIV-140',
     slug: 'rejuliv-140',

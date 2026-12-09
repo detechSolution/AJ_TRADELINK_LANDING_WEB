@@ -26,7 +26,7 @@ export const categories: Category[] = [
     slug: 'medicine',
     description: 'Healthcare and wellness products for medicine segment inquiries.',
     image: '/images/placeholders/category-wellness.svg',
-    productSlugs: ['super-mv', 'rejuliv-140', 'digiflora', 'boostup-c', 'veratrol', 'hisberry-d', 'max-plate'],
+    productSlugs: ['super-mv', 'rejuliv-140', 'digiflora', 'boostup-c', 'veratrol', 'hisberry-d', 'max-plate', 'mq10-plus', 'd-surge-2k'],
     seoTitle: 'Medicine Products | AJ Trade Link',
     seoDescription: 'Browse AJ Trade Link medicine segment product information for professional inquiries.'
   },
@@ -86,7 +86,7 @@ export const categories: Category[] = [
     slug: 'cardiology',
     description: 'Products presented for cardiology segment inquiries.',
     image: '/images/placeholders/category-wellness.svg',
-    productSlugs: ['veratrol', 'super-mv', 'rejuliv-140', 'digiflora'],
+    productSlugs: ['veratrol', 'super-mv', 'rejuliv-140', 'digiflora', 'mq10-plus'],
     seoTitle: 'Cardiology Products | AJ Trade Link',
     seoDescription: 'Browse AJ Trade Link cardiology product portfolio.'
   },
@@ -96,7 +96,7 @@ export const categories: Category[] = [
     slug: 'orthopedic',
     description: 'Products presented for orthopedic segment inquiries.',
     image: '/images/placeholders/category-prescription.svg',
-    productSlugs: ['boostup-c'],
+    productSlugs: ['boostup-c', 'd-surge-2k', 'mq10-plus'],
     seoTitle: 'Orthopedic Products | AJ Trade Link',
     seoDescription: 'Explore AJ Trade Link orthopedic product portfolio.'
   }
