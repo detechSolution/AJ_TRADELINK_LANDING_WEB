@@ -78,7 +78,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      siteUrl: 'https://www.ajtradelink.com',
+      siteUrl: 'https://www.ajtradelink.com.np',
       companyName: 'AJ Trade Link',
       whatsappNumber: '9779818126628',
       contactEmail: 'ajtradelink2019@gmail.com',
