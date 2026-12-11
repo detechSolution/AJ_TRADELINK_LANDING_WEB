@@ -94,7 +94,7 @@ export const products: Product[] = [
     shortDescription: 'Vitamin D3 2000 IU softgel capsules for vitamin D and bone health support.',
     overview: 'D-Surge 2K provides Vitamin D3 (cholecalciferol) 2000 IU, equivalent to 50 micrograms, for prevention and correction of inadequate Vitamin D levels and support for bone, muscle, and immune function.',
     image: '/medicine/d-surge-2k.jpg',
-    images: ['/medicine/d-surge-2k.jpg'],
+    images: ['/medicine/d-surge-2k.jpg','/medicine/d-surge-2k-2.jpg'],
     form: 'Softgel Capsule',
     packSize: 'Box of 10 x 1 x 10 softgel capsules',
     composition: 'Vitamin D3 (Cholecalciferol) 2000 IU (50 mcg).',
